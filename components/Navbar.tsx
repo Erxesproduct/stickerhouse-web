@@ -136,18 +136,18 @@ export function Navbar() {
   return (
     <header className="sticky top-0 z-40 wonder-glass border-b border-[#27364D]/10 shadow-[0_4px_20px_rgba(39,54,77,0.05)]">
       {/* 3-Column Balanced Header: Brand (Left) | Big Centered Menu Button (Center) | Actions (Right) */}
-      <div className="max-w-7xl mx-auto px-3 sm:px-6 h-16 sm:h-[78px] grid grid-cols-[1fr_auto_1fr] items-center gap-2">
+      <div className="max-w-7xl mx-auto px-3 sm:px-6 h-16 sm:h-[78px] grid grid-cols-[1fr_auto_1fr] items-center gap-1.5 sm:gap-3">
         {/* LEFT: Brand Logo */}
-        <div className="justify-self-start min-w-0">
-          <Link href="/" className="inline-flex items-center gap-2 sm:gap-2.5 group min-w-0">
-            <div className="relative w-9 h-9 sm:w-11 sm:h-11 rounded-2xl overflow-hidden border-2 border-[#BFE3F8] shadow-sm group-hover:scale-105 transition shrink-0">
+        <div className="justify-self-start min-w-0 max-w-full overflow-hidden">
+          <Link href="/" className="inline-flex items-center gap-1.5 sm:gap-2.5 group min-w-0 max-w-full">
+            <div className="relative w-8 h-8 sm:w-11 sm:h-11 rounded-2xl overflow-hidden border-2 border-[#BFE3F8] shadow-sm group-hover:scale-105 transition shrink-0">
               <img src="/images/brand-logo.jpg" alt="Sticker House Mongolia" className="w-full h-full object-cover" />
             </div>
-            <div className="leading-tight min-w-0">
-              <span className="block font-display font-black text-sm sm:text-base tracking-tight text-[#27364D] whitespace-nowrap">
+            <div className="leading-[1.1] min-w-0">
+              <span className="block font-display font-black text-[12px] min-[400px]:text-[13px] sm:text-base tracking-tight text-[#27364D] sm:whitespace-nowrap">
                 Sticker House
               </span>
-              <span className="hidden sm:block text-[11px] font-extrabold tracking-wide text-[#3E8EC2] whitespace-nowrap">
+              <span className="hidden sm:block text-[11px] font-extrabold tracking-wide text-[#3E8EC2] whitespace-nowrap mt-0.5">
                 Mongolia
               </span>
             </div>
@@ -155,14 +155,14 @@ export function Navbar() {
         </div>
 
         {/* CENTER: Big, Clean, Prominent Hamburger Menu Button */}
-        <div className="justify-self-center">
+        <div className="justify-self-center shrink-0">
           <button
             type="button"
             onClick={() => setMenuOpen((v) => !v)}
             aria-label={menuOpen ? 'Цэс хаах' : 'Үндсэн цэс нээх'}
             aria-expanded={menuOpen}
             aria-controls="main-centered-menu"
-            className={`inline-flex items-center justify-center gap-2.5 h-11 sm:h-13 px-4 sm:px-7 rounded-full border-2 font-display font-black text-sm sm:text-base transition-all duration-200 cursor-pointer shadow-sm ${
+            className={`inline-flex items-center justify-center gap-2.5 w-11 h-11 sm:w-auto sm:h-13 sm:px-7 rounded-full border-2 font-display font-black text-sm sm:text-base transition-all duration-200 cursor-pointer shadow-sm ${
               menuOpen
                 ? 'bg-[#27364D] border-[#27364D] text-white shadow-md scale-[1.02]'
                 : 'bg-white border-[#27364D] text-[#27364D] hover:bg-[#EAF6FE] hover:border-[#3E8EC2] hover:text-[#1D5B85]'
