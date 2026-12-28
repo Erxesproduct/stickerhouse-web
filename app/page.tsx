@@ -170,27 +170,28 @@ export default function HomePage() {
               </div>
             </div>
 
-            {/* Right Visual Stage: Real Verified Sticker House Mongolia Product Photos */}
+            {/* Right Visual Stage: Hero Symbols Sheet & Product Photos */}
             <div className="lg:col-span-6 space-y-3.5">
-              <div className="relative rounded-[2.25rem] overflow-hidden border-4 border-white shadow-2xl bg-white">
-                <img
-                  src="/images/products/tanih-temdeg-60-collection.jpg"
-                  alt="Sticker House Mongolia — Цэцэрлэгийн хүүхдийн 60 төрлийн таних тэмдэг"
-                  className="w-full aspect-[4/3] object-cover"
-                />
-                <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#27364D]/80 via-[#27364D]/30 to-transparent" />
-                <div className="absolute bottom-4 inset-x-4 flex items-center justify-between gap-3">
-                  <div className="text-white">
+              <div className="rounded-[2.25rem] overflow-hidden border-4 border-white shadow-2xl bg-white">
+                <div className="bg-white p-2 sm:p-3">
+                  <img
+                    src="/images/hero-tanih-temdeg-sheet.png"
+                    alt="Sticker House Mongolia — Цэцэрлэгийн хүүхдийн таних тэмдгийн дүрсүүд (1–70)"
+                    className="w-full h-auto object-contain rounded-2xl"
+                  />
+                </div>
+                <div className="border-t border-slate-100 bg-gradient-to-r from-[#FFFDF4] to-[#F4FAFE] px-4 py-3.5 flex items-center justify-between gap-3">
+                  <div>
                     <span className="inline-block px-2.5 py-0.5 rounded-full bg-[#FFD76A] text-[#27364D] text-[11px] font-black">
-                      АЛБАН ЁСНЫ БОДИТ ЗУРАГ
+                      ЦЭЦЭРЛЭГИЙН ТАНИХ ТЭМДЭГ
                     </span>
-                    <p className="font-display font-black text-base sm:text-lg mt-1 leading-snug">
-                      Цэцэрлэгийн хүүхдийн 60 төрлийн таних тэмдэг
+                    <p className="font-display font-black text-sm sm:text-base text-[#27364D] mt-1 leading-snug">
+                      Хүүхдийнхээ дуртай дүрсээ дугаараар нь сонгоод захиалаарай
                     </p>
                   </div>
                   <Link
                     href="/products/tsetserlegiin-tanih-temdeg"
-                    className="hidden sm:inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-[#FFD76A] text-[#27364D] font-display font-black text-xs shadow-lg hover:scale-105 transition shrink-0"
+                    className="hidden sm:inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-[#FFD76A] text-[#27364D] font-display font-black text-xs shadow-sm hover:scale-105 transition shrink-0"
                   >
                     Захиалах <ArrowRight className="w-3.5 h-3.5" />
                   </Link>
