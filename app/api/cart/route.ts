@@ -68,7 +68,7 @@ function loadCart(cartKey: string): { items: CartItemView[]; subtotalMnt: number
       slug: String(r.slug),
       name: String(r.name),
       department: 'sticker-house',
-      image: images[0] ?? '/images/brand-logo.svg',
+      image: images[0] ?? '/images/brand-logo.jpg',
       quantity,
       unitPriceMnt,
       lineTotalMnt,
@@ -179,7 +179,7 @@ export async function POST(req: NextRequest) {
     addedItemId: itemId,
     addedProduct: {
       name: product.name,
-      image: product.images[0] ?? '/images/brand-logo.svg',
+      image: product.images[0] ?? '/images/brand-logo.jpg',
       unitPriceMnt,
     },
     ...cart,

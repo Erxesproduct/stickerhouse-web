@@ -350,7 +350,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
                     className="flex items-center gap-3.5 p-2.5 rounded-2xl hover:bg-[#F2F9FE] transition"
                   >
                     <img
-                      src={item.images[0] || '/images/brand-logo.svg'}
+                      src={item.images[0] || '/images/brand-logo.jpg'}
                       alt={item.name}
                       className="w-12 h-12 rounded-xl object-cover border border-slate-100 shrink-0"
                     />

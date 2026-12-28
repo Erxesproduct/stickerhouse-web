@@ -140,8 +140,8 @@ export function Navbar() {
         {/* LEFT: Brand Logo */}
         <div className="justify-self-start min-w-0">
           <Link href="/" className="inline-flex items-center gap-2 sm:gap-2.5 group min-w-0">
-            <div className="relative w-9 h-9 sm:w-11 sm:h-11 rounded-2xl overflow-hidden border-2 border-[#BFE3F8] shadow-sm group-hover:scale-105 transition shrink-0 bg-white">
-              <img src="/images/brand-logo.svg" alt="Sticker House Mongolia" className="w-full h-full object-contain" />
+            <div className="relative w-9 h-9 sm:w-11 sm:h-11 rounded-2xl overflow-hidden border-2 border-[#BFE3F8] shadow-sm group-hover:scale-105 transition shrink-0">
+              <img src="/images/brand-logo.jpg" alt="Sticker House Mongolia" className="w-full h-full object-cover" />
             </div>
             <div className="leading-tight min-w-0">
               <span className="block font-display font-black text-sm sm:text-base tracking-tight text-[#27364D] whitespace-nowrap">

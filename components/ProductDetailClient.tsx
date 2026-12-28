@@ -206,7 +206,7 @@ export function ProductDetailClient({
         <div className="lg:col-span-6 space-y-4">
           <div className="rounded-[2rem] overflow-hidden border-2 border-[#BFE3F8]/70 bg-white shadow-lg aspect-[4/3]">
             <img
-              src={product.images[activeImage] || product.images[0] || '/images/brand-logo.svg'}
+              src={product.images[activeImage] || product.images[0] || '/images/brand-logo.jpg'}
               alt={product.name}
               className="w-full h-full object-cover"
             />

@@ -23,9 +23,9 @@ export function Footer({ contact }: FooterProps) {
         <div className="space-y-3">
           <div className="flex items-center gap-3">
             <img
-              src="/images/brand-logo.svg"
+              src="/images/brand-logo.jpg"
               alt="Sticker House Mongolia"
-              className="w-11 h-11 rounded-2xl object-contain bg-white border-2 border-[#FFD76A]"
+              className="w-11 h-11 rounded-2xl object-cover border-2 border-[#FFD76A]"
             />
             <div>
               <p className="font-display font-black text-lg text-white leading-tight">Sticker House</p>

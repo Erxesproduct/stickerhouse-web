@@ -572,7 +572,7 @@ export default function AdminPage() {
                     >
                       <div className="flex items-center gap-3 min-w-0">
                         <img
-                          src={p.images[0] || '/images/brand-logo.svg'}
+                          src={p.images[0] || '/images/brand-logo.jpg'}
                           alt={p.name}
                           className="w-14 h-14 rounded-xl object-cover shrink-0"
                         />

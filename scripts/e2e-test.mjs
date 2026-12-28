@@ -119,7 +119,7 @@ async function run() {
   const sym1 = await fetch(`${BASE}/images/symbols/sym-01.svg`);
   const sym75 = await fetch(`${BASE}/images/symbols/sym-75.svg`);
   const heroImg = await fetch(`${BASE}/images/hero-kids-stickers.jpg`);
-  const brandLogo = await fetch(`${BASE}/images/brand-logo.svg`);
+  const brandLogo = await fetch(`${BASE}/images/brand-logo.jpg`);
   check(
     'All 75 authentic Mongolian symbols on /tanih-temdeg, SVG assets, brand logo & hero image load',
     flagshipHtml.includes('/images/symbols/sym-01.svg') &&
