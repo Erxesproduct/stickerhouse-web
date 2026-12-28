@@ -16,14 +16,14 @@ import {
   Trash2,
 } from 'lucide-react';
 import type { AvailabilityStatus, ProductRecord, StickerDesignRecord } from '@/lib/constants';
-import { AVAILABILITY_LABELS, formatMnt, ORDER_STATUS_LABELS, PAYMENT_STATUS_LABELS } from '@/lib/constants';
+import { AVAILABILITY_LABELS, formatMnt, isFixedPriceProduct, ORDER_STATUS_LABELS, PAYMENT_STATUS_LABELS, STICKER_CATEGORIES } from '@/lib/constants';
 import { useStore } from '@/components/StoreProvider';
 
 interface AdminOverview {
   stats: {
     productsCount: number;
-    stickerCount: number;
-    giftHouseCount: number;
+    fixedPriceCount: number;
+    quoteOnlyCount: number;
     ordersCount: number;
     pendingOrdersCount: number;
     quotesCount: number;
@@ -87,18 +87,19 @@ export default function AdminPage() {
   const [data, setData] = useState<AdminOverview | null>(null);
   const [loading, setLoading] = useState(false);
 
-  // Admin login form if not logged in as admin
+  // Admin login form
   const [email, setEmail] = useState('admin@stickerhouse.mn');
   const [password, setPassword] = useState('');
   const [loginError, setLoginError] = useState('');
 
-  // New Product form
+  // New Product form (Sticker House Mongolia only)
   const [newProdName, setNewProdName] = useState('');
   const [newProdSlug, setNewProdSlug] = useState('');
-  const [newProdDept, setNewProdDept] = useState<'sticker-house' | 'gift-house'>('sticker-house');
   const [newProdCat, setNewProdCat] = useState('name-stickers');
   const [newProdPrice, setNewProdPrice] = useState('');
-  const [newProdStock, setNewProdStock] = useState('20');
+
+  // Inline price drafts map for explicit Save button per product
+  const [priceDrafts, setPriceDrafts] = useState<Record<string, string>>({});
 
   // New Design form
   const [newDesName, setNewDesName] = useState('');
@@ -112,7 +113,7 @@ export default function AdminPage() {
   const [bankAccount, setBankAccount] = useState('');
   const [bankHolder, setBankHolder] = useState('');
   const [heroHeadline, setHeroHeadline] = useState('');
-  const [ubFee, setUbFee] = useState('5000');
+  const [ubFee, setUbFee] = useState('');
 
   const loadOverview = useCallback(async () => {
     setLoading(true);
@@ -121,6 +122,12 @@ export default function AdminPage() {
       if (!res.ok) return;
       const json = (await res.json()) as AdminOverview;
       setData(json);
+
+      const drafts: Record<string, string> = {};
+      for (const p of json.products) {
+        drafts[p.id] = p.priceMnt !== null ? String(p.priceMnt) : '';
+      }
+      setPriceDrafts(drafts);
 
       const notice = json.settings.operational_notice ?? {};
       setNoticeText(String(notice.text ?? ''));
@@ -135,7 +142,7 @@ export default function AdminPage() {
       setHeroHeadline(String(hero.headline ?? ''));
 
       const ship = json.settings.shipping ?? {};
-      setUbFee(String(ship.ubDeliveryFeeMnt ?? 5000));
+      setUbFee(ship.ubDeliveryFeeMnt !== null && ship.ubDeliveryFeeMnt !== undefined ? String(ship.ubDeliveryFeeMnt) : '');
     } finally {
       setLoading(false);
     }
@@ -186,24 +193,48 @@ export default function AdminPage() {
       body: JSON.stringify(patch),
     });
     if (res.ok) {
-      showToast({ title: 'Бүтээгдэхүүн шинэчлэгдлээ', type: 'info' });
+      showToast({ title: 'Бүтээгдэхүүний үнэ / төлөв шинэчлэгдлээ', type: 'info' });
       await loadOverview();
+    }
+  }
+
+  async function saveProductPrice(product: ProductRecord) {
+    const raw = (priceDrafts[product.id] ?? '').trim();
+    if (raw === '') {
+      await updateProductQuick(product.id, {
+        priceMnt: null,
+        priceStatus: 'unverified',
+        availability: 'quote_only',
+      });
+    } else {
+      const num = Number(raw);
+      if (Number.isNaN(num) || num <= 0) {
+        showToast({ title: 'Зөв эерэг тоо оруулна уу', type: 'error' });
+        return;
+      }
+      await updateProductQuick(product.id, {
+        priceMnt: num,
+        priceStatus: 'verified',
+        availability: product.availability === 'quote_only' ? 'available' : product.availability,
+      });
     }
   }
 
   async function createProduct(e: React.FormEvent) {
     e.preventDefault();
+    const cat = STICKER_CATEGORIES.find((c) => c.slug === newProdCat);
     const res = await fetch('/api/products', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         name: newProdName,
         slug: newProdSlug,
-        department: newProdDept,
+        department: 'sticker-house',
         category: newProdCat,
-        categoryLabel: newProdDept === 'gift-house' ? 'Gift House USA' : 'Стикер',
+        categoryLabel: cat?.label ?? 'Бусад стикерийн загвар',
         priceMnt: newProdPrice ? Number(newProdPrice) : null,
-        stock: Number(newProdStock || 0),
+        priceStatus: newProdPrice ? 'verified' : 'unverified',
+        stock: newProdPrice ? 50 : 0,
         availability: newProdPrice ? 'available' : 'quote_only',
         description: newProdName,
       }),
@@ -259,7 +290,7 @@ export default function AdminPage() {
               <ShieldCheck className="w-7 h-7" />
             </div>
             <h1 className="font-display font-black text-2xl text-[#27364D]">Админ нэвтрэх</h1>
-            <p className="text-xs text-[#5A6B82]">Sticker House &amp; Gift House USA удирдлагын самбар</p>
+            <p className="text-xs text-[#5A6B82]">Sticker House Mongolia удирдлагын самбар</p>
           </div>
 
           {loginError && (
@@ -299,8 +330,8 @@ export default function AdminPage() {
       {/* Header */}
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <span className="text-xs font-extrabold uppercase text-[#5CA8D6]">Удирдлагын самбар</span>
-          <h1 className="font-display font-black text-3xl text-[#27364D]">Sticker House Админ</h1>
+          <span className="text-xs font-extrabold uppercase text-[#5CA8D6]">Sticker House Mongolia · Удирдлага</span>
+          <h1 className="font-display font-black text-3xl text-[#27364D]">Админ самбар</h1>
         </div>
         <button
           type="button"
@@ -316,9 +347,13 @@ export default function AdminPage() {
         {[
           { id: 'overview', label: 'Ерөнхий', icon: LayoutDashboard },
           { id: 'orders', label: `Захиалгууд (${data?.stats.ordersCount ?? 0})`, icon: ShoppingCart },
-          { id: 'products', label: `Бүтээгдэхүүн (${data?.stats.productsCount ?? 0})`, icon: Package },
-          { id: 'quotes', label: `Үнийн санал & Зурвас (${(data?.stats.quotesCount ?? 0) + (data?.stats.contactsCount ?? 0)})`, icon: MessageSquare },
-          { id: 'designs', label: `Стикер дүрс (${data?.designs.length ?? 0})`, icon: Palette },
+          { id: 'products', label: `Бүтээгдэхүүн & Үнэ (${data?.stats.productsCount ?? 0})`, icon: Package },
+          {
+            id: 'quotes',
+            label: `Үнийн санал & Зурвас (${(data?.stats.quotesCount ?? 0) + (data?.stats.contactsCount ?? 0)})`,
+            icon: MessageSquare,
+          },
+          { id: 'designs', label: `60 дүрс (${data?.designs.length ?? 0})`, icon: Palette },
           { id: 'settings', label: 'CMS & Тохиргоо', icon: Settings },
         ].map((t) => {
           const Icon = t.icon;
@@ -361,10 +396,10 @@ export default function AdminPage() {
                   <p className="text-xs text-[#5A6B82] mt-1">Зөвхөн &ldquo;Төлөгдсөн&rdquo; захиалгууд</p>
                 </div>
                 <div className="bg-white rounded-3xl border-2 border-[#FFD76A] p-5">
-                  <p className="text-xs font-bold text-[#5A6B82]">Бүтээгдэхүүн</p>
+                  <p className="text-xs font-bold text-[#5A6B82]">Бүтээгдэхүүн &amp; Үнийн төлөв</p>
                   <p className="font-display font-black text-3xl text-[#27364D] mt-1">{data.stats.productsCount}</p>
                   <p className="text-xs text-[#5A6B82] mt-1">
-                    Стикер: {data.stats.stickerCount} · Gift USA: {data.stats.giftHouseCount}
+                    Тогтмол үнэтэй: {data.stats.fixedPriceCount} · Үнийн санал: {data.stats.quoteOnlyCount}
                   </p>
                 </div>
                 <div className="bg-white rounded-3xl border-2 border-[#FFB47C] p-5">
@@ -430,21 +465,32 @@ export default function AdminPage() {
                       </div>
                     </div>
 
-                    <div className="space-y-1.5 text-xs">
+                    <div className="space-y-2 text-xs">
                       {ord.items.map((it) => (
-                        <div key={it.id} className="flex justify-between gap-2 bg-[#FAFAF7] rounded-xl px-3 py-2">
-                          <div>
-                            <strong className="text-[#27364D]">{it.productName}</strong> × {it.quantity}
-                            {Object.keys(it.customization).length > 0 && (
-                              <span className="text-[#5A6B82] ml-2">
-                                ({Object.entries(it.customization)
-                                  .filter(([, v]) => v)
-                                  .map(([k, v]) => `${k}: ${v}`)
-                                  .join(', ')})
-                              </span>
+                        <div key={it.id} className="flex items-start justify-between gap-3 bg-[#FAFAF7] rounded-xl px-3 py-2.5">
+                          <div className="flex items-start gap-3">
+                            {it.customization.uploadedFileUrl && (
+                              <img
+                                src={it.customization.uploadedFileUrl}
+                                alt="Хавсаргасан зураг"
+                                className="w-14 h-14 rounded-xl object-cover border border-[#5CA8D6] shrink-0"
+                              />
                             )}
+                            <div>
+                              <strong className="text-[#27364D]">{it.productName}</strong> × {it.quantity}
+                              {Object.keys(it.customization).length > 0 && (
+                                <p className="text-[#5A6B82] mt-0.5">
+                                  {Object.entries(it.customization)
+                                    .filter(([k, v]) => v && k !== 'uploadedFileUrl' && k !== 'symbolImage')
+                                    .map(([k, v]) => `${k}: ${v}`)
+                                    .join(' · ')}
+                                </p>
+                              )}
+                            </div>
                           </div>
-                          <span className="font-extrabold">{it.lineTotalMnt ? formatMnt(it.lineTotalMnt) : 'Санал'}</span>
+                          <span className="font-extrabold shrink-0">
+                            {it.lineTotalMnt ? formatMnt(it.lineTotalMnt) : 'Үнийн санал'}
+                          </span>
                         </div>
                       ))}
                     </div>
@@ -452,7 +498,7 @@ export default function AdminPage() {
                     <div className="flex justify-between items-center text-xs text-[#5A6B82]">
                       <span>Үүссэн: {ord.createdAt}</span>
                       <span className="font-display font-black text-base text-[#27364D]">
-                        Нийт: {formatMnt(ord.totalMnt)}
+                        Нийт: {ord.totalMnt > 0 ? formatMnt(ord.totalMnt) : 'Үнийн саналаар'}
                       </span>
                     </div>
                   </div>
@@ -461,9 +507,15 @@ export default function AdminPage() {
             </div>
           )}
 
-          {/* TAB: PRODUCTS */}
+          {/* TAB: PRODUCTS & PRICING MANAGEMENT */}
           {tab === 'products' && (
             <div className="space-y-6">
+              <div className="rounded-2xl bg-[#FFF8DF] border border-[#FFD76A] p-4 text-xs text-[#6B4A00]">
+                <strong>Үнийн удирдлагын заавар:</strong> Үнийн талбарт баталгаажсан үнэ (₮) оруулаад{' '}
+                <strong>Хадгалах</strong> дарахад тухайн бүтээгдэхүүн автоматаар &ldquo;Тогтмол үнэтэй&rdquo; болж
+                дэлгүүр дээр харагдана. Хоосон орхиод хадгалбал &ldquo;Үнийн санал авах&rdquo; төлөв рүү шилжинэ.
+              </div>
+
               <form
                 onSubmit={createProduct}
                 className="bg-white rounded-3xl border-2 border-[#BFE3F8] p-5 grid grid-cols-1 sm:grid-cols-6 gap-3"
@@ -485,12 +537,15 @@ export default function AdminPage() {
                   className="px-3.5 py-2.5 rounded-xl bg-[#FAFAF7] border border-slate-200 text-xs"
                 />
                 <select
-                  value={newProdDept}
-                  onChange={(e) => setNewProdDept(e.target.value as 'sticker-house' | 'gift-house')}
+                  value={newProdCat}
+                  onChange={(e) => setNewProdCat(e.target.value)}
                   className="px-3 py-2.5 rounded-xl bg-[#FAFAF7] border border-slate-200 text-xs font-bold"
                 >
-                  <option value="sticker-house">Sticker House</option>
-                  <option value="gift-house">Gift House USA</option>
+                  {STICKER_CATEGORIES.map((c) => (
+                    <option key={c.slug} value={c.slug}>
+                      {c.label}
+                    </option>
+                  ))}
                 </select>
                 <input
                   type="number"
@@ -499,64 +554,78 @@ export default function AdminPage() {
                   placeholder="Үнэ (₮, хоосон=санал)"
                   className="px-3.5 py-2.5 rounded-xl bg-[#FAFAF7] border border-slate-200 text-xs"
                 />
-                <button type="submit" className="wonder-btn-primary py-2.5 px-4 text-xs inline-flex items-center justify-center gap-1 cursor-pointer">
+                <button
+                  type="submit"
+                  className="wonder-btn-primary py-2.5 px-4 text-xs inline-flex items-center justify-center gap-1 cursor-pointer"
+                >
                   <Plus className="w-4 h-4" /> Нэмэх
                 </button>
               </form>
 
               <div className="space-y-3">
-                {data.products.map((p) => (
-                  <div
-                    key={p.id}
-                    className="bg-white rounded-2xl border border-slate-200 p-4 flex flex-col md:flex-row md:items-center justify-between gap-4"
-                  >
-                    <div className="flex items-center gap-3 min-w-0">
-                      <img src={p.images[0] || '/images/brand-logo.jpg'} alt={p.name} className="w-14 h-14 rounded-xl object-cover shrink-0" />
-                      <div className="min-w-0">
-                        <p className="font-display font-extrabold text-sm text-[#27364D] truncate">{p.name}</p>
-                        <p className="text-xs text-[#5A6B82]">
-                          {p.department === 'gift-house' ? 'Gift House USA' : 'Sticker House'} · {p.categoryLabel} · Үлдэгдэл: {p.stock}
-                        </p>
+                {data.products.map((p) => {
+                  const fixed = isFixedPriceProduct(p);
+                  return (
+                    <div
+                      key={p.id}
+                      className="bg-white rounded-2xl border border-slate-200 p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4"
+                    >
+                      <div className="flex items-center gap-3 min-w-0">
+                        <img
+                          src={p.images[0] || '/images/brand-logo.jpg'}
+                          alt={p.name}
+                          className="w-14 h-14 rounded-xl object-cover shrink-0"
+                        />
+                        <div className="min-w-0">
+                          <div className="flex flex-wrap items-center gap-1.5">
+                            <p className="font-display font-extrabold text-sm text-[#27364D] truncate">{p.name}</p>
+                            <span
+                              className={`px-2 py-0.5 rounded-full text-[11px] font-extrabold ${
+                                fixed ? 'bg-[#E5F7EE] text-[#155736]' : 'bg-[#FFF7DA] text-[#8F5B00]'
+                              }`}
+                            >
+                              {fixed ? formatMnt(p.priceMnt) : 'Үнийн санал авах'}
+                            </span>
+                          </div>
+                          <p className="text-xs text-[#5A6B82] mt-0.5">
+                            {p.categoryLabel} · Үлдэгдэл: {p.stock}
+                          </p>
+                        </div>
+                      </div>
+
+                      <div className="flex flex-wrap items-center gap-2">
+                        <input
+                          type="number"
+                          value={priceDrafts[p.id] ?? ''}
+                          onChange={(e) => setPriceDrafts((prev) => ({ ...prev, [p.id]: e.target.value }))}
+                          placeholder="Үнэ ₮ (хоосон=санал)"
+                          className="w-36 px-3 py-1.5 rounded-xl bg-[#FAFAF7] border border-slate-200 text-xs font-bold"
+                        />
+                        <button
+                          type="button"
+                          onClick={() => saveProductPrice(p)}
+                          className="px-3.5 py-1.5 rounded-xl bg-[#5CA8D6] text-white text-xs font-extrabold hover:bg-[#3E8EC2] transition cursor-pointer inline-flex items-center gap-1"
+                        >
+                          <Save className="w-3.5 h-3.5" /> Хадгалах
+                        </button>
+                        <select
+                          aria-label="Төлөв"
+                          value={p.availability}
+                          onChange={(e) =>
+                            updateProductQuick(p.id, { availability: e.target.value as AvailabilityStatus })
+                          }
+                          className="px-3 py-1.5 rounded-xl bg-[#FAFAF7] border border-slate-200 text-xs font-bold"
+                        >
+                          {Object.entries(AVAILABILITY_LABELS).map(([k, v]) => (
+                            <option key={k} value={k}>
+                              {v.label}
+                            </option>
+                          ))}
+                        </select>
                       </div>
                     </div>
-
-                    <div className="flex flex-wrap items-center gap-2">
-                      <input
-                        type="number"
-                        defaultValue={p.priceMnt ?? ''}
-                        placeholder="Үнэ ₮"
-                        onBlur={(e) => {
-                          const val = e.target.value === '' ? null : Number(e.target.value);
-                          if (val !== p.priceMnt) updateProductQuick(p.id, { priceMnt: val, priceStatus: 'verified' });
-                        }}
-                        className="w-28 px-3 py-1.5 rounded-xl bg-[#FAFAF7] border border-slate-200 text-xs font-bold"
-                      />
-                      <select
-                        value={p.availability}
-                        onChange={(e) =>
-                          updateProductQuick(p.id, { availability: e.target.value as AvailabilityStatus })
-                        }
-                        className="px-3 py-1.5 rounded-xl bg-[#FAFAF7] border border-slate-200 text-xs font-bold"
-                      >
-                        {Object.entries(AVAILABILITY_LABELS).map(([k, v]) => (
-                          <option key={k} value={k}>
-                            {v.label}
-                          </option>
-                        ))}
-                      </select>
-                      <input
-                        type="number"
-                        defaultValue={p.stock}
-                        onBlur={(e) => {
-                          const val = Number(e.target.value);
-                          if (val !== p.stock) updateProductQuick(p.id, { stock: val });
-                        }}
-                        className="w-16 px-2.5 py-1.5 rounded-xl bg-[#FAFAF7] border border-slate-200 text-xs text-center font-bold"
-                        title="Үлдэгдэл"
-                      />
-                    </div>
-                  </div>
-                ))}
+                  );
+                })}
               </div>
             </div>
           )}
@@ -645,11 +714,15 @@ export default function AdminPage() {
                 </button>
               </form>
 
-              <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 gap-3">
+              <div className="grid grid-cols-3 sm:grid-cols-5 lg:grid-cols-8 gap-3">
                 {data.designs.map((d) => (
                   <div key={d.id} className="bg-white rounded-2xl border border-slate-200 p-3 text-center space-y-1.5">
-                    <span className="text-3xl block">{d.emoji}</span>
-                    <p className="font-display font-extrabold text-xs text-[#27364D]">{d.name}</p>
+                    {d.imageUrl ? (
+                      <img src={d.imageUrl} alt={d.name} className="w-14 h-14 object-contain mx-auto" />
+                    ) : (
+                      <span className="text-3xl block">{d.emoji}</span>
+                    )}
+                    <p className="font-display font-extrabold text-xs text-[#27364D] truncate">{d.name}</p>
                     <button
                       type="button"
                       onClick={async () => {
@@ -757,11 +830,14 @@ export default function AdminPage() {
                 </button>
 
                 <div className="pt-4 border-t border-slate-100 space-y-2">
-                  <label className="block text-xs font-bold text-[#4D6078]">УБ хот доторх хүргэлтийн тариф (₮)</label>
+                  <label className="block text-xs font-bold text-[#4D6078]">
+                    УБ хот доторх хүргэлтийн тариф (₮ — хоосон үлдээвэл захиалгаар тодруулна)
+                  </label>
                   <input
                     type="number"
                     value={ubFee}
                     onChange={(e) => setUbFee(e.target.value)}
+                    placeholder="Жишээ: 5000 (эсвэл хоосон)"
                     className="w-full px-4 py-2.5 rounded-2xl bg-[#FAFAF7] border border-slate-200 text-sm"
                   />
                   <button
@@ -769,7 +845,7 @@ export default function AdminPage() {
                     onClick={() =>
                       saveSetting('shipping', {
                         ...(data.settings.shipping ?? {}),
-                        ubDeliveryFeeMnt: Number(ubFee || 5000),
+                        ubDeliveryFeeMnt: ubFee.trim() === '' ? null : Number(ubFee),
                       })
                     }
                     className="wonder-btn-sun px-5 py-2 text-xs inline-flex items-center gap-1.5 cursor-pointer"

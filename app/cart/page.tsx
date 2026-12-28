@@ -62,7 +62,7 @@ export default function CartPage() {
   return (
     <div className="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
       <div className="mb-8">
-        <span className="text-xs font-extrabold uppercase tracking-wider text-[#5CA8D6]">Нэгдсэн сагс</span>
+        <span className="text-xs font-extrabold uppercase tracking-wider text-[#5CA8D6]">Sticker House Mongolia</span>
         <h1 className="font-display font-black text-3xl sm:text-4xl text-[#27364D] mt-1">Миний сагс</h1>
       </div>
 
@@ -73,18 +73,18 @@ export default function CartPage() {
           </div>
           <h2 className="font-display font-black text-2xl text-[#27364D]">Таны сагс одоогоор хоосон байна</h2>
           <p className="text-sm text-[#5A6B82] max-w-md mx-auto">
-            Цэцэрлэгийн таних тэмдэг, нэрийн стикер эсвэл Gift House USA-ийн онцгой бэлгүүдээс сонгон сагсандаа
-            нэмээрэй.
+            Цэцэрлэгийн хүүхдийн 60 төрлийн таних тэмдэг, хувийн нэртэй стикер эсвэл өөрийн загвараар стикерээ сонгон
+            сагсандаа нэмээрэй.
           </p>
           <div className="flex flex-wrap justify-center gap-3 pt-2">
+            <Link href="/products/tsetserlegiin-tanih-temdeg" className="wonder-btn-sun px-6 py-3 text-sm">
+              Таних тэмдэг захиалах
+            </Link>
             <Link href="/stickers" className="wonder-btn-primary px-6 py-3 text-sm">
-              Стикерүүд үзэх
+              Бүтээгдэхүүн үзэх
             </Link>
-            <Link href="/create-sticker" className="wonder-btn-sun px-6 py-3 text-sm">
-              Өөрийн стикер бүтээх
-            </Link>
-            <Link href="/gift-house" className="wonder-btn-outline px-6 py-3 text-sm">
-              Gift House USA
+            <Link href="/create-sticker" className="wonder-btn-outline px-6 py-3 text-sm">
+              Өөрийн загвараар
             </Link>
           </div>
         </div>
@@ -100,7 +100,7 @@ export default function CartPage() {
                   className="bg-white rounded-3xl border-2 border-slate-200/80 p-4 sm:p-5 flex flex-col sm:flex-row gap-4 shadow-sm"
                 >
                   <Link
-                    href={item.department === 'gift-house' ? `/gift-house/products/${item.slug}` : `/products/${item.slug}`}
+                    href={`/products/${item.slug}`}
                     className="w-full sm:w-28 h-40 sm:h-28 rounded-2xl overflow-hidden bg-[#F5F8FB] border border-slate-100 shrink-0"
                   >
                     <img src={item.image} alt={item.name} className="w-full h-full object-cover" />
@@ -109,9 +109,7 @@ export default function CartPage() {
                   <div className="flex-1 min-w-0 space-y-2">
                     <div className="flex items-start justify-between gap-2">
                       <div>
-                        <span className="text-[11px] font-extrabold uppercase text-[#5CA8D6]">
-                          {item.department === 'gift-house' ? 'Gift House USA' : 'Sticker House'}
-                        </span>
+                        <span className="text-[11px] font-extrabold uppercase text-[#5CA8D6]">Sticker House Mongolia</span>
                         <h3 className="font-display font-extrabold text-base text-[#27364D]">{item.name}</h3>
                       </div>
                       <button
@@ -125,9 +123,23 @@ export default function CartPage() {
                       </button>
                     </div>
 
-                    {/* Customization summary */}
+                    {/* Customization summary + uploaded artwork preview */}
                     {Object.keys(item.customization).length > 0 && !isEditing && (
-                      <div className="rounded-2xl bg-[#F4FAFE] border border-[#BFE3F8]/70 px-3.5 py-2.5 text-xs text-[#35536E] flex flex-wrap gap-x-4 gap-y-1">
+                      <div className="rounded-2xl bg-[#F4FAFE] border border-[#BFE3F8]/70 px-3.5 py-2.5 text-xs text-[#35536E] flex flex-wrap items-center gap-x-4 gap-y-2">
+                        {item.customization.symbolImage && (
+                          <img
+                            src={item.customization.symbolImage}
+                            alt="Сонгосон таних тэмдэг"
+                            className="w-10 h-10 object-contain shrink-0"
+                          />
+                        )}
+                        {item.customization.uploadedFileUrl && (
+                          <img
+                            src={item.customization.uploadedFileUrl}
+                            alt="Хавсаргасан зураг"
+                            className="w-12 h-12 rounded-xl object-cover border border-[#5CA8D6] shrink-0"
+                          />
+                        )}
                         {item.customization.packageSizeLabel && (
                           <span>
                             <strong>Багц:</strong> {item.customization.packageSizeLabel}
@@ -135,7 +147,7 @@ export default function CartPage() {
                         )}
                         {item.customization.childName && (
                           <span>
-                            <strong>Нэр:</strong> {item.customization.childName}
+                            <strong>Нэр / Бичвэр:</strong> {item.customization.childName}
                           </span>
                         )}
                         {item.customization.classOrGroup && (
@@ -151,6 +163,11 @@ export default function CartPage() {
                         {item.customization.symbolPreference && (
                           <span>
                             <strong>Дүрс:</strong> {item.customization.symbolPreference}
+                          </span>
+                        )}
+                        {item.customization.size && (
+                          <span>
+                            <strong>Хэмжээ:</strong> {item.customization.size}
                           </span>
                         )}
                         {item.customization.color && (
@@ -223,7 +240,7 @@ export default function CartPage() {
                           </button>
                         </div>
 
-                        {item.department === 'sticker-house' && !isEditing && (
+                        {!isEditing && (
                           <button
                             type="button"
                             onClick={() => {
@@ -240,7 +257,7 @@ export default function CartPage() {
 
                       <div className="text-right">
                         <p className="font-display font-black text-lg text-[#27364D]">
-                          {item.isQuoteItem ? 'Үнийн саналаар' : formatMnt(item.lineTotalMnt)}
+                          {item.isQuoteItem ? 'Үнийн санал авах' : formatMnt(item.lineTotalMnt)}
                         </p>
                         {!item.isQuoteItem && item.quantity > 1 && (
                           <p className="text-[11px] text-[#5A6B82]">Нэгж: {formatMnt(item.unitPriceMnt)}</p>
@@ -259,26 +276,30 @@ export default function CartPage() {
               <Sparkles className="w-5 h-5 text-[#E5A313]" /> Захиалгын дүн
             </h2>
             <div className="space-y-2.5 text-sm border-b border-slate-100 pb-4">
-              <div className="flex justify-between">
+              <div className="flex justify-between gap-2">
                 <span className="text-[#5A6B82]">Барааны нийлбэр</span>
-                <span className="font-display font-extrabold text-[#27364D]">{formatMnt(subtotalMnt)}</span>
+                <span className="font-display font-extrabold text-[#27364D]">
+                  {subtotalMnt > 0 ? formatMnt(subtotalMnt) : 'Үнийн санал авах'}
+                </span>
               </div>
-              <div className="flex justify-between">
-                <span className="text-[#5A6B82]">УБ хүргэлт (тооцооллын дараа)</span>
-                <span className="font-bold text-[#3E8EC2]">5,000₮ эсвэл 0₮</span>
+              <div className="flex justify-between gap-2">
+                <span className="text-[#5A6B82]">Хүргэлт</span>
+                <span className="font-bold text-[#3E8EC2] text-xs text-right">Баталгаажуулахад тодорхой болно</span>
               </div>
             </div>
 
             {hasQuoteItems && (
               <div className="rounded-2xl bg-[#FFF7DA] border border-[#FFD76A] p-3.5 text-xs text-[#704C00] leading-relaxed">
-                Таны сагсанд одоогийн үнэ баталгаажаагүй (үнийн санал авдаг) бараа байна. Захиалгаа баталгаажуулсны
-                дараа менежер танд яг дүнг мэдэгдэнэ.
+                Таны сагсанд үнийн санал авдаг бүтээгдэхүүн байна. Захиалгаа илгээсний дараа менежер (8817-8700)
+                холбогдож яг дүнг баталгаажуулна.
               </div>
             )}
 
             <div className="flex justify-between items-baseline">
               <span className="font-display font-extrabold text-base text-[#27364D]">Урьдчилсан дүн</span>
-              <span className="font-display font-black text-2xl text-[#27364D]">{formatMnt(subtotalMnt)}</span>
+              <span className="font-display font-black text-xl text-[#27364D]">
+                {subtotalMnt > 0 ? formatMnt(subtotalMnt) : 'Үнийн санал авах'}
+              </span>
             </div>
 
             <Link

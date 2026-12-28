@@ -35,7 +35,7 @@ export default function WishlistPage() {
             <Heart className="w-8 h-8" />
           </div>
           <h2 className="font-display font-black text-xl text-[#27364D]">Хадгалсан бүтээгдэхүүн алга</h2>
-          <p className="text-sm text-[#5A6B82]">Дуртай стикер болон бэлэг дээрээ зүрх дарж хадгалаарай.</p>
+          <p className="text-sm text-[#5A6B82]">Дуртай стикер болон багц дээрээ зүрх дарж хадгалаарай.</p>
           <Link href="/stickers" className="wonder-btn-primary inline-block px-6 py-3 text-sm">
             Стикерүүд үзэх
           </Link>

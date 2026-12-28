@@ -45,7 +45,8 @@ export default function ContactPage() {
         <span className="text-xs font-extrabold uppercase tracking-wider text-[#5CA8D6]">Бидэнтэй холбогдох</span>
         <h1 className="font-display font-black text-3xl sm:text-4xl text-[#27364D] mt-1">Холбоо барих</h1>
         <p className="text-sm text-[#5A6B82] mt-1">
-          Цэцэрлэгийн ангийн бөөн захиалга, байгууллагын B2B стикер болон Gift House USA захиалгын талаар асуугаарай.
+          Цэцэрлэгийн хүүхдийн таних тэмдэг, анги хамт олны захиалга, хувийн нэрийн стикер болон байгууллагын B2B
+          стикерийн үнийн саналын талаар холбогдоорой.
         </p>
       </div>
 
@@ -60,8 +61,8 @@ export default function ContactPage() {
                   <Phone className="w-5 h-5" />
                 </div>
                 <div>
-                  <p className="font-extrabold text-[#27364D]">Стикер захиалгын утас: 8817-8700</p>
-                  <p className="text-xs text-[#5A6B82]">Gift House USA LIVE утас: 7250-1116</p>
+                  <p className="font-extrabold text-[#27364D]">Захиалгын утас: 8817-8700</p>
+                  <p className="text-xs text-[#5A6B82]">Ажлын цагийг эзэмшигч баталгаажуулна</p>
                 </div>
               </div>
 
@@ -78,13 +79,13 @@ export default function ContactPage() {
               </div>
 
               <div className="flex items-start gap-3">
-                <div className="w-10 h-10 rounded-2xl bg-[#FFF0E2] text-[#B85626] flex items-center justify-center shrink-0">
+                <div className="w-10 h-10 rounded-2xl bg-[#EAF6FE] text-[#1D5B85] flex items-center justify-center shrink-0">
                   <MapPin className="w-5 h-5" />
                 </div>
                 <div>
                   <p className="font-extrabold text-[#27364D]">Байршил</p>
                   <p className="text-xs text-[#5A6B82]">
-                    Лос Анжелес, Калифорни (АНУ) &amp; Улаанбаатар (Монгол — салбарын хаягийг эзэмшигч шинэчилнэ)
+                    Улаанбаатар хот, Монгол Улс (Салбарын дэлгэрэнгүй хаягийг эзэмшигч админаас шинэчилнэ)
                   </p>
                 </div>
               </div>
@@ -188,8 +189,8 @@ export default function ContactPage() {
                     className="w-full px-4 py-3 rounded-2xl bg-[#FAFAF7] border border-slate-200 text-sm"
                   >
                     <option value="sticker_order">Цэцэрлэгийн таних тэмдэг / Стикер захиалга</option>
-                    <option value="class_bulk">Анги хамт олны бөөн захиалга (-20%)</option>
-                    <option value="gift_house">Gift House USA / LIVE захиалга</option>
+                    <option value="class_bulk">Анги хамт олны бөөн захиалга</option>
+                    <option value="custom_photo">Өөрийн зурагтай стикер</option>
                     <option value="b2b">Байгууллагын B2B лого стикер</option>
                     <option value="general">Бусад асуулт</option>
                   </select>

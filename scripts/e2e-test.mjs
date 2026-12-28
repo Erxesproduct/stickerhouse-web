@@ -1,8 +1,8 @@
-// End-to-End Verification Script for Sticker House & Gift House USA
-// Tests all 19 routes, catalog, customizer/cart persistence, guest checkout,
-// admin order verification, user registration/login, order tracking,
-// QPay unconfigured safety (no fake QR/charges), custom photo upload & quote,
-// Gift House USA checkout, and contact form persistence.
+// End-to-End Verification Script for Sticker House Mongolia
+// Tests all active routes + /gift-house redirect, zero Gift House USA / zero 2022 prices,
+// 60 kindergarten symbols + SVG assets, dynamic Admin price activation + guest checkout +
+// custom artwork upload attached to BOTH Quote Request AND Cart/Order,
+// QPay unconfigured safety, registered customer double-password flow, and contact form.
 
 const BASE = process.env.BASE_URL || 'http://localhost:3810';
 
@@ -45,16 +45,19 @@ function check(name, pass, detail = '') {
 }
 
 async function run() {
-  // 1. All 19 mandatory routes return HTTP 200
+  // 1. All active Sticker House Mongolia routes return HTTP 200
   const routes = [
     '/',
     '/stickers',
     '/stickers/tanih-temdeg',
+    '/stickers/name-stickers',
+    '/stickers/waterproof-labels',
+    '/stickers/iron-on-labels',
+    '/stickers/sticker-packs',
+    '/stickers/corporate-b2b',
     '/create-sticker',
     '/products/tsetserlegiin-tanih-temdeg',
-    '/gift-house',
-    '/gift-house/beauty-cosmetics',
-    '/gift-house/products/kiko-milano-limited-gift-box',
+    '/products/baiguullagiin-logo-stiker-b2b',
     '/cart',
     '/checkout',
     '/account',
@@ -78,176 +81,51 @@ async function run() {
       failedRoutes.push(`${r} (${res.status})`);
     }
   }
-  check('All 19 required routes return HTTP 200', allRoutesOk, failedRoutes.join(', ') || '19/19 OK');
+  check(`All ${routes.length} active Sticker House routes return HTTP 200`, allRoutesOk, failedRoutes.join(', ') || `${routes.length}/${routes.length} OK`);
 
-  // 2. Verify homepage contains flagship Tanih Temdeg and Wonder World headline
-  const homeHtml = await (await fetch(`${BASE}/`)).text();
+  // 2. Legacy /gift-house redirects cleanly to /stickers
+  const ghRedir = await fetch(`${BASE}/gift-house`, { redirect: 'manual' });
+  const ghLoc = ghRedir.headers.get('location') || '';
   check(
-    'Homepage renders headline & flagship Kindergarten ID Stickers',
-    homeHtml.includes('Хүүхэд бүрийн ертөнц өөр өөр') && homeHtml.includes('Цэцэрлэгийн хүүхдийн таних тэмдэг'),
+    'Legacy /gift-house redirects cleanly to /stickers',
+    ghRedir.status >= 300 && ghRedir.status < 400 && ghLoc.endsWith('/stickers'),
+    `status=${ghRedir.status}, location=${ghLoc}`
+  );
+
+  // 3. Verify homepage & catalog have ZERO Gift House USA and ZERO 2022 historical prices
+  const homeHtml = await (await fetch(`${BASE}/`)).text();
+  const stickersHtml = await (await fetch(`${BASE}/stickers`)).text();
+  const combinedHtml = `${homeHtml}\n${stickersHtml}`;
+  const forbidden = ['Gift House', '7250-1116', 'KIKO MILANO', "Victoria's Secret", '15,000₮', '25,000₮', '-20%'];
+  const foundForbidden = forbidden.filter((term) => combinedHtml.includes(term));
+  check(
+    'Zero Gift House USA branding & zero 2022 historical prices in storefront HTML',
+    foundForbidden.length === 0,
+    foundForbidden.length === 0 ? 'Clean' : `Found: ${foundForbidden.join(', ')}`
+  );
+
+  check(
+    'Homepage renders flagship Kindergarten ID Stickers, nav CTA, and quote-based pricing',
+    homeHtml.includes('Цэцэрлэгийн хүүхдийн таних тэмдэг') &&
+      homeHtml.includes('Таних тэмдэг захиалах') &&
+      homeHtml.includes('Үнийн санал авах'),
     'Verified in SSR HTML'
   );
 
-  // 3. Guest browsing -> Custom Sticker add to cart -> persistence across fresh request
-  const guest = new CookieJar();
-  const addRes = await guest.fetch('/api/cart', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      productId: 'prod-bagts-tom',
-      quantity: 2,
-      customization: {
-        childName: 'Б.Энхжин',
-        classOrGroup: 'Ахлах А',
-        designName: '🦁 Арслан',
-        color: 'Тэнгэрийн цэнхэр',
-      },
-    }),
-  });
-  const addJson = await addRes.json();
+  // 4. Verify 60 kindergarten symbols & individual SVG images
+  const flagshipHtml = await (await fetch(`${BASE}/products/tsetserlegiin-tanih-temdeg`)).text();
+  const sym1 = await fetch(`${BASE}/images/symbols/sym-01.svg`);
+  const sym60 = await fetch(`${BASE}/images/symbols/sym-60.svg`);
   check(
-    'Guest adds customized sticker to cart with server-side price (2×25,000₮ = 50,000₮)',
-    addRes.ok && addJson.subtotalMnt === 50000 && addJson.totalCount === 2,
-    `subtotal=${addJson.subtotalMnt}, count=${addJson.totalCount}`
+    'All 60 kindergarten symbols & scalloped SVG assets load (sym-01 .. sym-60)',
+    flagshipHtml.includes('/images/symbols/sym-01.svg') &&
+      flagshipHtml.includes('/images/symbols/sym-60.svg') &&
+      sym1.status === 200 &&
+      sym60.status === 200,
+    `sym-01=${sym1.status}, sym-60=${sym60.status}`
   );
 
-  // Simulate page refresh (new GET /api/cart with same cookie)
-  const refreshCart = await (await guest.fetch('/api/cart')).json();
-  check(
-    'Cart persists across refresh in SQLite',
-    refreshCart.items?.length === 1 && refreshCart.items[0].customization.childName === 'Б.Энхжин',
-    `items=${refreshCart.items?.length}`
-  );
-
-  // 4. Verify QPay safety: choosing QPay when unconfigured returns clean error, NO fake QR/charge
-  const qpayBlock = await guest.fetch('/api/checkout', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      customerName: 'Тест Зочин',
-      customerPhone: '88112233',
-      deliveryMethod: 'ub_delivery',
-      deliveryDistrict: 'Хан-Уул дүүрэг',
-      deliveryAddress: '11-р хороо, 5-р байр 12 тоот',
-      paymentMethod: 'qpay',
-    }),
-  });
-  const qpayBlockJson = await qpayBlock.json();
-  check(
-    'QPay unconfigured check blocks fake QR/payment cleanly',
-    qpayBlock.status === 400 && qpayBlockJson.code === 'QPAY_UNCONFIGURED',
-    qpayBlockJson.code
-  );
-
-  // 5. Complete Guest Checkout (Bank Transfer)
-  const guestCheckout = await guest.fetch('/api/checkout', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      customerName: 'Тест Зочин',
-      customerPhone: '88112233',
-      deliveryMethod: 'ub_delivery',
-      deliveryDistrict: 'Хан-Уул дүүрэг',
-      deliveryAddress: '11-р хороо, 5-р байр 12 тоот',
-      paymentMethod: 'bank_transfer',
-    }),
-  });
-  const guestOrderJson = await guestCheckout.json();
-  const guestOrderNum = guestOrderJson.order?.orderNumber;
-  check(
-    'Guest checkout creates persisted order (50,000 + 5,000 delivery = 55,000₮) & clears cart',
-    guestCheckout.status === 201 && guestOrderJson.order?.totalMnt === 55000 && Boolean(guestOrderNum),
-    `order=${guestOrderNum}, total=${guestOrderJson.order?.totalMnt}`
-  );
-
-  // 6. Guest order tracking by orderNumber + phone
-  const trackRes = await fetch(`${BASE}/api/orders/track`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ orderNumber: guestOrderNum, phone: '88112233' }),
-  });
-  const trackJson = await trackRes.json();
-  check(
-    'Guest order tracking returns order & customization',
-    trackRes.ok && trackJson.order?.orderNumber === guestOrderNum,
-    `status=${trackJson.order?.orderStatus}`
-  );
-
-  // 7. Admin login, view guest order, update order & payment status
-  const admin = new CookieJar();
-  const adminLogin = await admin.fetch('/api/auth/login', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ identifier: 'admin@stickerhouse.mn', password: 'StickerAdmin2026!' }),
-  });
-  check('Admin login succeeds with HTTP-only session cookie', adminLogin.ok && admin.cookies.has('sh_session'));
-
-  const overview = await (await admin.fetch('/api/admin/overview')).json();
-  const foundInAdmin = overview.orders?.some((o) => o.orderNumber === guestOrderNum);
-  check('Guest order appears in Admin Dashboard', foundInAdmin, `ordersCount=${overview.stats?.ordersCount}`);
-
-  const patchOrder = await admin.fetch(`/api/orders/${guestOrderNum}`, {
-    method: 'PATCH',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ orderStatus: 'preparing', paymentStatus: 'paid' }),
-  });
-  check('Admin updates order & payment status', patchOrder.ok);
-
-  // 8. Customer Registration (double password, NO OTP) + Gift House USA checkout + order history
-  const cust = new CookieJar();
-  const uniqueEmail = `parent-${Date.now()}@example.com`;
-  const regRes = await cust.fetch('/api/auth/register', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      fullName: 'Сарангэрэл Бат',
-      phone: '99118822',
-      email: uniqueEmail,
-      password: 'WonderPassword123',
-      confirmPassword: 'WonderPassword123',
-    }),
-  });
-  check('Customer registers without OTP using double-password', regRes.status === 201 && cust.cookies.has('sh_session'));
-
-  // Add Gift House USA KIKO MILANO Limited Edition Box
-  const ghAdd = await cust.fetch('/api/cart', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ productId: 'prod-gh-kiko', quantity: 1 }),
-  });
-  const ghOrder = await cust.fetch('/api/checkout', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      customerName: 'Сарангэрэл Бат',
-      customerPhone: '99118822',
-      deliveryMethod: 'pickup',
-      deliveryAddress: 'Өөрөө ирж авах',
-      paymentMethod: 'bank_transfer',
-    }),
-  });
-  const ghOrderJson = await ghOrder.json();
-  check(
-    'Gift House USA KIKO MILANO checkout succeeds (292,000₮, pickup 0₮)',
-    ghAdd.ok && ghOrder.status === 201 && ghOrderJson.order?.totalMnt === 292000,
-    `order=${ghOrderJson.order?.orderNumber}`
-  );
-
-  // Check customer order history
-  const myOrders = await (await cust.fetch('/api/orders')).json();
-  check(
-    'Registered customer sees Gift House order in /api/orders',
-    myOrders.orders?.length === 1 && myOrders.orders[0].orderNumber === ghOrderJson.order?.orderNumber
-  );
-
-  // Restore KIKO MILANO stock back to 5 via Admin PATCH so demo data stays pristine
-  await admin.fetch('/api/products/prod-gh-kiko', {
-    method: 'PATCH',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ stock: 5, availability: 'limited_stock' }),
-  });
-
-  // 9. Custom photo upload + quote persistence
+  // 5. Upload custom artwork image
   const pngBytes = Buffer.from(
     'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==',
     'base64'
@@ -256,8 +134,13 @@ async function run() {
   fd.append('file', new Blob([pngBytes], { type: 'image/png' }), 'test-sticker.png');
   const upRes = await fetch(`${BASE}/api/upload`, { method: 'POST', body: fd });
   const upJson = await upRes.json();
-  check('Custom photo upload persists file to /uploads/', upRes.status === 201 && upJson.url?.startsWith('/uploads/'));
+  check(
+    'Custom artwork upload persists image URL',
+    upRes.status === 201 && Boolean(upJson.url),
+    upJson.url?.slice(0, 48)
+  );
 
+  // 6. Quote request attaches uploaded artwork
   const quoteRes = await fetch(`${BASE}/api/quotes`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
@@ -271,9 +154,186 @@ async function run() {
     }),
   });
   const quoteJson = await quoteRes.json();
-  check('Custom photo quote persists to DB', quoteRes.status === 201 && Boolean(quoteJson.requestCode), quoteJson.requestCode);
+  check('Custom photo quote persists to DB with artwork', quoteRes.status === 201 && Boolean(quoteJson.requestCode), quoteJson.requestCode);
 
-  // 10. Contact form persistence
+  // 7. Admin login & dynamically activate fixed price on prod-bagts-tom (testing Admin Price Management)
+  const admin = new CookieJar();
+  const adminLogin = await admin.fetch('/api/auth/login', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ identifier: 'admin@stickerhouse.mn', password: 'StickerAdmin2026!' }),
+  });
+  check('Admin login succeeds with HTTP-only session cookie', adminLogin.ok && admin.cookies.has('sh_session'));
+
+  // Temporarily verify a price on prod-bagts-tom to test fixed-price Cart + Checkout + Order flow
+  const setPriceRes = await admin.fetch('/api/products/prod-bagts-tom', {
+    method: 'PATCH',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ priceMnt: 28000, priceStatus: 'verified', availability: 'available' }),
+  });
+  check('Admin sets confirmed fixed price (28,000₮) on prod-bagts-tom', setPriceRes.ok);
+
+  try {
+    // 8. Guest adds customized sticker WITH uploaded artwork URL to Cart -> persists across refresh
+    const guest = new CookieJar();
+    const addRes = await guest.fetch('/api/cart', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        productId: 'prod-bagts-tom',
+        quantity: 2,
+        customization: {
+          childName: 'Б.Энхжин',
+          classOrGroup: 'Ахлах А',
+          designName: 'Арслан',
+          color: 'Тэнгэрийн цэнхэр',
+          uploadedFileUrl: upJson.url,
+        },
+      }),
+    });
+    const addJson = await addRes.json();
+    check(
+      'Guest adds customized sticker + uploaded artwork to cart (2×28,000₮ = 56,000₮)',
+      addRes.ok && addJson.subtotalMnt === 56000 && addJson.totalCount === 2,
+      `subtotal=${addJson.subtotalMnt}, count=${addJson.totalCount}`
+    );
+
+    const refreshCart = await (await guest.fetch('/api/cart')).json();
+    check(
+      'Cart persists customization & uploadedFileUrl across refresh in SQLite',
+      refreshCart.items?.length === 1 &&
+        refreshCart.items[0].customization.childName === 'Б.Энхжин' &&
+        refreshCart.items[0].customization.uploadedFileUrl === upJson.url,
+      `items=${refreshCart.items?.length}`
+    );
+
+    // 9. Verify QPay safety: unconfigured returns clean error, NO fake QR
+    const qpayBlock = await guest.fetch('/api/checkout', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        customerName: 'Тест Зочин',
+        customerPhone: '88112233',
+        deliveryMethod: 'ub_delivery',
+        deliveryDistrict: 'Хан-Уул дүүрэг',
+        deliveryAddress: '11-р хороо, 5-р байр 12 тоот',
+        paymentMethod: 'qpay',
+      }),
+    });
+    const qpayBlockJson = await qpayBlock.json();
+    check(
+      'QPay unconfigured check blocks fake QR/payment cleanly',
+      qpayBlock.status === 400 && qpayBlockJson.code === 'QPAY_UNCONFIGURED',
+      qpayBlockJson.code
+    );
+
+    // 10. Complete Guest Checkout (Bank Transfer; delivery fee is 0 when admin has not configured UB fee)
+    const guestCheckout = await guest.fetch('/api/checkout', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        customerName: 'Тест Зочин',
+        customerPhone: '88112233',
+        deliveryMethod: 'ub_delivery',
+        deliveryDistrict: 'Хан-Уул дүүрэг',
+        deliveryAddress: '11-р хороо, 5-р байр 12 тоот',
+        paymentMethod: 'bank_transfer',
+      }),
+    });
+    const guestOrderJson = await guestCheckout.json();
+    const guestOrderNum = guestOrderJson.order?.orderNumber;
+    check(
+      'Guest checkout persists order with 0₮ unconfigured delivery (56,000₮) & clears cart',
+      guestCheckout.status === 201 &&
+        guestOrderJson.order?.totalMnt === 56000 &&
+        guestOrderJson.order?.deliveryFeeMnt === 0 &&
+        Boolean(guestOrderNum),
+      `order=${guestOrderNum}, total=${guestOrderJson.order?.totalMnt}, delivery=${guestOrderJson.order?.deliveryFeeMnt}`
+    );
+
+    // 11. Guest order tracking by orderNumber + phone
+    const trackRes = await fetch(`${BASE}/api/orders/track`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ orderNumber: guestOrderNum, phone: '88112233' }),
+    });
+    const trackJson = await trackRes.json();
+    check(
+      'Guest order tracking returns order & customization',
+      trackRes.ok && trackJson.order?.orderNumber === guestOrderNum,
+      `status=${trackJson.order?.orderStatus}`
+    );
+
+    // 12. Admin sees order (including attached artwork) & quote (including attached artwork) and updates status
+    const overview = await (await admin.fetch('/api/admin/overview')).json();
+    const adminOrder = overview.orders?.find((o) => o.orderNumber === guestOrderNum);
+    const adminQuote = overview.quotes?.find((q) => q.requestCode === quoteJson.requestCode);
+    check(
+      'Admin dashboard shows uploaded artwork on BOTH Order and Quote',
+      Boolean(adminOrder?.items?.[0]?.customization?.uploadedFileUrl === upJson.url) &&
+        Boolean(adminQuote?.uploadedFileUrl === upJson.url),
+      `orderArtwork=${Boolean(adminOrder?.items?.[0]?.customization?.uploadedFileUrl)}, quoteArtwork=${Boolean(adminQuote?.uploadedFileUrl)}`
+    );
+
+    const patchOrder = await admin.fetch(`/api/orders/${guestOrderNum}`, {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ orderStatus: 'preparing', paymentStatus: 'paid' }),
+    });
+    check('Admin updates order & payment status', patchOrder.ok);
+
+    // 13. Customer Registration (double password, NO OTP) + order history
+    const cust = new CookieJar();
+    const uniqueEmail = `parent-${Date.now()}@example.com`;
+    const regRes = await cust.fetch('/api/auth/register', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        fullName: 'Сарангэрэл Бат',
+        phone: '99118822',
+        email: uniqueEmail,
+        password: 'WonderPassword123',
+        confirmPassword: 'WonderPassword123',
+      }),
+    });
+    check('Customer registers without OTP using double-password', regRes.status === 201 && cust.cookies.has('sh_session'));
+
+    const custAdd = await cust.fetch('/api/cart', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ productId: 'prod-bagts-tom', quantity: 1 }),
+    });
+    const custOrder = await cust.fetch('/api/checkout', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        customerName: 'Сарангэрэл Бат',
+        customerPhone: '99118822',
+        deliveryMethod: 'pickup',
+        deliveryAddress: 'Өөрөө ирж авах',
+        paymentMethod: 'bank_transfer',
+      }),
+    });
+    const custOrderJson = await custOrder.json();
+    const myOrders = await (await cust.fetch('/api/orders')).json();
+    check(
+      'Registered customer checkout & /api/orders history works',
+      custAdd.ok &&
+        custOrder.status === 201 &&
+        myOrders.orders?.length === 1 &&
+        myOrders.orders[0].orderNumber === custOrderJson.order?.orderNumber,
+      `order=${custOrderJson.order?.orderNumber}`
+    );
+  } finally {
+    // Always restore prod-bagts-tom back to quote_only so default catalog never displays unconfirmed prices
+    await admin.fetch('/api/products/prod-bagts-tom', {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ priceMnt: null, priceStatus: 'owner_confirmation', availability: 'quote_only' }),
+    });
+  }
+
+  // 14. Contact form persistence
   const contactRes = await fetch(`${BASE}/api/contact`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },

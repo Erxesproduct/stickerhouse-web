@@ -15,7 +15,7 @@ interface CategoryTile {
 }
 
 interface CatalogBrowserProps {
-  department: 'sticker-house' | 'gift-house';
+  department: 'sticker-house';
   basePath: string;
   title: string;
   subtitle: string;
@@ -80,15 +80,9 @@ export function CatalogBrowser({
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
       {/* Header Banner */}
-      <div
-        className={`rounded-[2rem] p-6 sm:p-10 mb-8 border-2 ${
-          department === 'gift-house'
-            ? 'bg-gradient-to-r from-[#FFF4EA] via-[#FFFBF5] to-[#FFF6DA] border-[#FFB47C]'
-            : 'bg-gradient-to-r from-[#E8F6FE] via-white to-[#EAF9F0] border-[#BFE3F8]'
-        }`}
-      >
+      <div className="rounded-[2rem] p-6 sm:p-10 mb-8 border-2 bg-gradient-to-r from-[#E8F6FE] via-white to-[#EAF9F0] border-[#BFE3F8]">
         <span className="text-xs font-extrabold uppercase tracking-wider text-[#5CA8D6]">
-          {department === 'gift-house' ? 'GIFT HOUSE USA · LOS ANGELES' : 'STICKER HOUSE MONGOLIA'}
+          STICKER HOUSE MONGOLIA
         </span>
         <h1 className="font-display font-black text-3xl sm:text-4xl text-[#27364D] mt-1">{title}</h1>
         <p className="text-sm sm:text-base text-[#5A6B82] mt-2 max-w-2xl leading-relaxed">{subtitle}</p>
@@ -111,44 +105,49 @@ export function CatalogBrowser({
           )}
         </div>
         <div className="flex flex-wrap gap-2">
-          <Link
-            href={basePath}
-            onClick={(e) => {
-              e.preventDefault();
-              setSelectedCategory('all');
-            }}
-            className={`px-4 py-2.5 rounded-full text-xs sm:text-sm font-display font-extrabold whitespace-nowrap border-2 transition ${
-              selectedCategory === 'all'
-                ? 'bg-[#27364D] text-white border-[#27364D]'
-                : 'bg-white text-[#27364D] border-slate-200 hover:border-[#5CA8D6]'
-            }`}
-          >
-            Бүгд ({products.length})
-          </Link>
-          {categories.map((cat) => {
-            const count = products.filter((p) => p.category === cat.slug).length;
-            const active = selectedCategory === cat.slug;
+          {(() => {
+            const defaultChip = 'bg-white text-[#27364D] border-slate-200 hover:border-[#5CA8D6]';
             return (
-              <Link
-                key={cat.slug}
-                href={`${basePath}/${cat.slug}`}
-                onClick={(e) => {
-                  e.preventDefault();
-                  setSelectedCategory(cat.slug);
-                }}
-                className={`px-4 py-2.5 rounded-full text-xs sm:text-sm font-display font-extrabold whitespace-nowrap border-2 transition inline-flex items-center gap-1.5 ${
-                  active
-                    ? 'bg-[#5CA8D6] text-white border-[#5CA8D6]'
-                    : cat.isFlagship
-                      ? 'bg-[#FFF6D6] text-[#27364D] border-[#FFD76A] hover:bg-[#FFEDAD]'
-                      : 'bg-white text-[#27364D] border-slate-200 hover:border-[#5CA8D6]'
-                }`}
-              >
-                {cat.isFlagship && '★ '}
-                {cat.label} ({count})
-              </Link>
+              <>
+                <Link
+                  href={basePath}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    setSelectedCategory('all');
+                  }}
+                  className={`px-4 py-2.5 rounded-full text-xs sm:text-sm font-display font-extrabold whitespace-nowrap border-2 transition ${
+                    selectedCategory === 'all' ? 'bg-[#27364D] text-white border-[#27364D]' : defaultChip
+                  }`}
+                >
+                  Бүгд ({products.length})
+                </Link>
+                {categories.map((cat) => {
+                  const count = products.filter((p) => p.category === cat.slug).length;
+                  const active = selectedCategory === cat.slug;
+                  return (
+                    <Link
+                      key={cat.slug}
+                      href={`${basePath}/${cat.slug}`}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        setSelectedCategory(cat.slug);
+                      }}
+                      className={`px-4 py-2.5 rounded-full text-xs sm:text-sm font-display font-extrabold whitespace-nowrap border-2 transition inline-flex items-center gap-1.5 ${
+                        active
+                          ? 'bg-[#5CA8D6] text-white border-[#5CA8D6]'
+                          : cat.isFlagship
+                            ? 'bg-[#FFF6D6] text-[#27364D] border-[#FFD76A] hover:bg-[#FFEDAD]'
+                            : defaultChip
+                      }`}
+                    >
+                      {cat.isFlagship && '★ '}
+                      {cat.label} ({count})
+                    </Link>
+                  );
+                })}
+              </>
             );
-          })}
+          })()}
         </div>
       </div>
 
@@ -173,7 +172,7 @@ export function CatalogBrowser({
             className="px-3.5 py-2.5 rounded-2xl bg-[#FAFAF7] border border-slate-200 text-xs sm:text-sm font-bold text-[#27364D]"
           >
             <option value="all">Бүх төлөв</option>
-            <option value="orderable">Шууд сагслах боломжтой</option>
+            <option value="orderable">Тогтмол үнэтэй</option>
             <option value="quote">Үнийн санал авдаг</option>
           </select>
 

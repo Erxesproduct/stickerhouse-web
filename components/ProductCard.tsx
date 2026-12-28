@@ -4,7 +4,7 @@ import React, { useState } from 'react';
 import Link from 'next/link';
 import { Eye, Heart, ShoppingBag, Sparkles, X } from 'lucide-react';
 import type { ProductRecord } from '@/lib/constants';
-import { AVAILABILITY_LABELS, formatMnt } from '@/lib/constants';
+import { AVAILABILITY_LABELS, formatMnt, isFixedPriceProduct } from '@/lib/constants';
 import { useStore } from './StoreProvider';
 
 interface ProductCardProps {
@@ -18,8 +18,8 @@ export function ProductCard({ product }: ProductCardProps) {
 
   const isSaved = wishlistIds.includes(product.id);
   const avail = AVAILABILITY_LABELS[product.availability];
-  const detailHref =
-    product.department === 'gift-house' ? `/gift-house/products/${product.slug}` : `/products/${product.slug}`;
+  const fixedPrice = isFixedPriceProduct(product);
+  const detailHref = `/products/${product.slug}`;
 
   const badgeStyles: Record<string, string> = {
     green: 'bg-[#E5F7EE] text-[#1C6B45] border-[#BFE8D0]',
@@ -32,7 +32,7 @@ export function ProductCard({ product }: ProductCardProps) {
   async function handleQuickAdd(e: React.MouseEvent) {
     e.preventDefault();
     e.stopPropagation();
-    if (!avail.canAddToCart) return;
+    if (!fixedPrice) return;
     setAdding(true);
     try {
       await addToCart({
@@ -66,7 +66,7 @@ export function ProductCard({ product }: ProductCardProps) {
               </span>
             )}
             <span className={`px-2.5 py-1 rounded-full text-[11px] font-extrabold border ${badgeStyles[avail.tone]}`}>
-              {avail.label}
+              {fixedPrice ? 'Тогтмол үнэтэй' : avail.label}
             </span>
           </div>
 
@@ -99,9 +99,6 @@ export function ProductCard({ product }: ProductCardProps) {
         <div className="p-4 sm:p-5 flex-1 flex flex-col">
           <div className="flex items-center justify-between gap-2 text-[11px] font-bold uppercase tracking-wide text-[#5CA8D6] mb-1">
             <span className="truncate">{product.categoryLabel}</span>
-            {product.department === 'gift-house' && (
-              <span className="px-2 py-0.5 rounded-full bg-[#FFF0E2] text-[#B85626] shrink-0">USA</span>
-            )}
           </div>
 
           <Link href={detailHref} className="group/title">
@@ -115,17 +112,9 @@ export function ProductCard({ product }: ProductCardProps) {
           <div className="mt-auto pt-4 space-y-3">
             {/* Price Row */}
             <div>
-              <div className="flex items-baseline gap-2 flex-wrap">
-                <span className="font-display font-black text-lg text-[#27364D]">
-                  {formatMnt(product.priceMnt)}
-                </span>
-                {product.priceUsd && (
-                  <span className="text-xs font-bold text-[#5A6B82]">(${product.priceUsd})</span>
-                )}
-              </div>
-              {product.priceStatus === 'historical' && (
-                <p className="text-[11px] text-[#7A8A9E]">2022 албан ёсны суурь үнэ</p>
-              )}
+              <p className="font-display font-black text-lg text-[#27364D]">
+                {fixedPrice ? formatMnt(product.priceMnt) : 'Үнийн санал авах'}
+              </p>
               {product.cargoNote && (
                 <p className="text-[11px] text-[#3E8EC2] font-semibold line-clamp-1 mt-0.5">{product.cargoNote}</p>
               )}
@@ -133,7 +122,7 @@ export function ProductCard({ product }: ProductCardProps) {
 
             {/* Action Buttons */}
             <div className="flex items-center gap-2">
-              {avail.canAddToCart ? (
+              {fixedPrice ? (
                 <button
                   type="button"
                   disabled={adding}
@@ -152,7 +141,11 @@ export function ProductCard({ product }: ProductCardProps) {
                       : 'wonder-btn-sun'
                   }`}
                 >
-                  {product.availability === 'sold_out' ? 'Зарагдсан' : 'Дэлгэрэнгүй / Үнийн санал'}
+                  {product.availability === 'sold_out'
+                    ? 'Дууссан'
+                    : product.isFlagship
+                      ? 'Дүрс сонгож захиалах'
+                      : 'Үнийн санал авах'}
                 </Link>
               )}
             </div>
@@ -193,12 +186,14 @@ export function ProductCard({ product }: ProductCardProps) {
                 <h3 className="font-display font-black text-xl text-[#27364D] mt-1">{product.name}</h3>
                 <p className="text-sm text-[#5A6B82] mt-2 leading-relaxed line-clamp-4">{product.description}</p>
                 <div className="mt-4">
-                  <p className="font-display font-black text-2xl text-[#27364D]">{formatMnt(product.priceMnt)}</p>
+                  <p className="font-display font-black text-2xl text-[#27364D]">
+                    {fixedPrice ? formatMnt(product.priceMnt) : 'Үнийн санал авах'}
+                  </p>
                   {product.priceNote && <p className="text-xs text-[#5A6B82] mt-1">{product.priceNote}</p>}
                 </div>
               </div>
               <div className="flex flex-col gap-2">
-                {avail.canAddToCart && (
+                {fixedPrice && (
                   <button
                     type="button"
                     onClick={async (e) => {
@@ -213,7 +208,7 @@ export function ProductCard({ product }: ProductCardProps) {
                 <Link
                   href={detailHref}
                   onClick={() => setQuickOpen(false)}
-                  className="wonder-btn-outline py-2.5 px-4 text-sm text-center w-full"
+                  className="wonder-btn-sun py-2.5 px-4 text-sm text-center w-full"
                 >
                   Бүтээгдэхүүний хуудас үзэх
                 </Link>

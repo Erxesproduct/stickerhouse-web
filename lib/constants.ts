@@ -24,7 +24,7 @@ export interface ProductRecord {
   slug: string;
   name: string;
   subtitle: string;
-  department: 'sticker-house' | 'gift-house';
+  department: 'sticker-house';
   category: string;
   categoryLabel: string;
   theme: string;
@@ -66,92 +66,61 @@ export interface StickerDesignRecord {
 export const STICKER_CATEGORIES = [
   {
     slug: 'tanih-temdeg',
-    label: 'Цэцэрлэгийн таних тэмдэг',
-    shortDesc: '60 өнгөлөг дүрс · Усны хамгаалалттай + Индүүддэг · Ангид -20%',
+    label: 'Цэцэрлэгийн хүүхдийн таних тэмдэг',
+    shortDesc: '60 өнгөлөг дүрс · Усны хамгаалалттай & Индүүддэг хувцасны төрөл',
     image: '/images/products/tanih-temdeg-60-collection.jpg',
     accent: '#FFD76A',
     isFlagship: true,
   },
   {
-    slug: 'sticker-packs',
-    label: 'Стикер багц (Том & Жижиг)',
-    shortDesc: '34–64 ширхэгтэй иж бүрэн багцууд · 15,000₮–25,000₮*',
-    image: '/images/products/bagts-tom-25000.jpg',
-    accent: '#BFE3F8',
-    isFlagship: false,
-  },
-  {
     slug: 'name-stickers',
-    label: 'Нэрийн стикер',
-    shortDesc: 'Трактор, Хөлбөмбөг, Эрвээхэй, Ганц эвэрт гэх мэт',
+    label: 'Хувийн нэртэй стикер',
+    shortDesc: 'Трактор, Хөлбөмбөг, Эрвээхэй, Ганц эвэрт болон хүүхдийн нэртэй загварууд',
     image: '/images/products/name-tractor-pair.jpg',
     accent: '#BFE8D0',
     isFlagship: false,
   },
   {
-    slug: 'school-sets',
-    label: 'Сургуулийн багц',
-    shortDesc: 'Харандаа, ном, дэвтэр, шугам, Donut багц',
-    image: '/images/products/school-supplies-zolboo.jpg',
-    accent: '#FFB47C',
-    isFlagship: false,
-  },
-  {
     slug: 'waterproof-labels',
     label: 'Усны хамгаалалттай стикер',
-    shortDesc: 'Усны сав, хоолны сав, аяга угаахад хуурахгүй',
+    shortDesc: 'Усны сав, хоолны сав, аяга угаахад хуурахгүй бат бөх винил',
     image: '/images/products/lunchbox-waterproof-uyanga.jpg',
     accent: '#5CA8D6',
     isFlagship: false,
   },
   {
     slug: 'iron-on-labels',
-    label: 'Индүүддэг хувцасны стикер',
-    shortDesc: 'Хувцасны таних тэмдэг & нэр — 15 сек индүүдээд бэлэн',
+    label: 'Хувцасны индүүддэг стикер',
+    shortDesc: 'Хувцасны таних тэмдэг & нэр — гэрийн индүүгээр 10–15 сек дарж наана',
     image: '/images/guides/tanih-temdeg-iron-guide.jpg',
     accent: '#D9D1F2',
     isFlagship: false,
   },
   {
-    slug: 'calendars-books',
-    label: 'Хуанли & Стикер ном',
-    shortDesc: 'Хүүхдийн ширээний хуанли ба стикерийн бэлгийн ном',
-    image: '/images/products/sticker-book-gift.jpg',
-    accent: '#F39A91',
+    slug: 'sticker-packs',
+    label: 'Бусад стикерийн загвар',
+    shortDesc: 'Жижиг & Том багц, Хосолсон багц, Сургуулийн иж бүрдэл, Хуанли & Стикер ном',
+    image: '/images/products/bagts-tom-25000.jpg',
+    accent: '#BFE3F8',
     isFlagship: false,
   },
   {
     slug: 'corporate-b2b',
-    label: 'Байгууллагын B2B стикер',
-    shortDesc: 'A5 хуудас & лого стикер (Хас Банк, Viral Agency г.м.)',
+    label: 'Байгууллагын стикер (B2B)',
+    shortDesc: 'Лого стикер, савлагааны шошго, A5 хуудас (Хас Банк, Viral Agency г.м.)',
     image: '/images/products/b2b-xacbank-a5.jpg',
     accent: '#27364D',
     isFlagship: false,
   },
 ] as const;
 
-export const GIFT_HOUSE_CATEGORIES = [
-  {
-    slug: 'beauty-cosmetics',
-    label: 'Гоо сайхан & Арчилгаа',
-    shortDesc: 'KIKO MILANO болон АНУ-ын оригинал гоо сайхны багцууд',
-    image: '/images/gifthouse/kiko-milano-set.jpg',
-    accent: '#F39A91',
-  },
-  {
-    slug: 'holiday-gift-boxes',
-    label: 'Баярын бэлгийн багц',
-    shortDesc: "Victoria's Secret, Starbucks, Бельги шоколадтай багц",
-    image: '/images/gifthouse/vs-holiday-box.jpg',
-    accent: '#FFD76A',
-  },
-  {
-    slug: 'usa-live-shopping',
-    label: 'АНУ LIVE Захиалга',
-    shortDesc: 'Лос Анжелес дэлгүүрүүдээс шууд захиалах ($10 хураамж)',
-    image: '/images/gifthouse/usa-live-shopping.jpg',
-    accent: '#5CA8D6',
-  },
+export const SYMBOL_THEME_FILTERS = [
+  { slug: 'all', label: 'Бүх 60 дүрс' },
+  { slug: 'animals', label: 'Амьтад (16)' },
+  { slug: 'fruits-nature', label: 'Жимс & Байгаль (14)' },
+  { slug: 'vehicles', label: 'Тээврийн хэрэгсэл (10)' },
+  { slug: 'space-fantasy', label: 'Сансар & Үлгэр (10)' },
+  { slug: 'toys-sports', label: 'Тоглоом & Спорт (10)' },
 ] as const;
 
 export const STICKER_THEMES = [
@@ -169,20 +138,20 @@ export const AVAILABILITY_LABELS: Record<
   AvailabilityStatus,
   { label: string; tone: 'green' | 'amber' | 'blue' | 'slate' | 'red'; canAddToCart: boolean }
 > = {
-  available: { label: 'Захиалга авна', tone: 'green', canAddToCart: true },
+  available: { label: 'Тогтмол үнээр захиална', tone: 'green', canAddToCart: true },
   limited_stock: { label: 'Хязгаарлагдмал үлдэгдэл', tone: 'amber', canAddToCart: true },
-  quote_only: { label: 'Үнийн санал авна', tone: 'blue', canAddToCart: false },
+  quote_only: { label: 'Үнийн санал авах', tone: 'blue', canAddToCart: false },
   preorder: { label: 'Урьдчилсан захиалга', tone: 'blue', canAddToCart: true },
-  special_order: { label: 'Тусгай захиалга (АНУ)', tone: 'blue', canAddToCart: true },
+  special_order: { label: 'Тусгай захиалга', tone: 'blue', canAddToCart: true },
   temporarily_unavailable: { label: 'Түр захиалга хаалттай', tone: 'slate', canAddToCart: false },
-  sold_out: { label: 'Зарагдсан', tone: 'red', canAddToCart: false },
+  sold_out: { label: 'Дууссан', tone: 'red', canAddToCart: false },
   discontinued: { label: 'Худалдаанаас гарсан', tone: 'slate', canAddToCart: false },
 };
 
 export const ORDER_STATUS_LABELS: Record<string, { label: string; stepIndex: number; desc: string }> = {
   received: { label: 'Захиалга бүртгэгдсэн', stepIndex: 0, desc: 'Таны захиалга системд амжилттай бүртгэгдлээ.' },
   confirming: { label: 'Баталгаажуулж байна', stepIndex: 1, desc: 'Менежер төлбөр болон захиалгын мэдээллийг шалгаж байна.' },
-  preparing: { label: 'Бэлтгэж / Хэвлэж байна', stepIndex: 2, desc: 'Таны стикер эсвэл бэлгийн багцыг бэлтгэж байна.' },
+  preparing: { label: 'Бэлтгэж / Хэвлэж байна', stepIndex: 2, desc: 'Таны стикерийг бэлтгэж, хэвлэж байна.' },
   out_for_delivery: { label: 'Хүргэлтэд гарсан', stepIndex: 3, desc: 'Хүргэлтийн ажилтан таны хаяг руу гарсан байна.' },
   delivered: { label: 'Хүргэгдсэн', stepIndex: 4, desc: 'Захиалга амжилттай хүлээлгэн өгөгдлөө.' },
   cancelled: { label: 'Цуцлагдсан', stepIndex: -1, desc: 'Захиалга цуцлагдсан байна.' },
@@ -197,6 +166,17 @@ export const PAYMENT_STATUS_LABELS: Record<string, { label: string; tone: 'green
 };
 
 export function formatMnt(amount: number | null | undefined): string {
-  if (amount === null || amount === undefined) return 'Үнийн мэдээлэл авах';
+  if (amount === null || amount === undefined) return 'Үнийн санал авах';
   return `${new Intl.NumberFormat('mn-MN').format(Math.round(amount))}₮`;
+}
+
+export function isFixedPriceProduct(product: Pick<ProductRecord, 'priceMnt' | 'availability'>): boolean {
+  return (
+    product.priceMnt !== null &&
+    product.priceMnt > 0 &&
+    product.availability !== 'quote_only' &&
+    product.availability !== 'sold_out' &&
+    product.availability !== 'discontinued' &&
+    product.availability !== 'temporarily_unavailable'
+  );
 }

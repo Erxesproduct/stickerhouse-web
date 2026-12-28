@@ -6,7 +6,7 @@ import { getDb } from '@/lib/db';
 
 export async function GET(req: NextRequest) {
   const { searchParams } = new URL(req.url);
-  const department = searchParams.get('department') as 'sticker-house' | 'gift-house' | null;
+  const department = searchParams.get('department') === 'sticker-house' ? 'sticker-house' : undefined;
   const category = searchParams.get('category') ?? undefined;
   const theme = searchParams.get('theme') ?? undefined;
   const search = searchParams.get('q') ?? undefined;
@@ -15,7 +15,7 @@ export async function GET(req: NextRequest) {
   const newOnly = searchParams.get('new') === '1';
 
   const products = listProducts({
-    department: department || undefined,
+    department,
     category,
     theme,
     search,
@@ -59,7 +59,7 @@ export async function POST(req: NextRequest) {
       slug,
       name,
       String(body.subtitle ?? ''),
-      body.department === 'gift-house' ? 'gift-house' : 'sticker-house',
+      'sticker-house',
       String(body.category ?? 'name-stickers'),
       String(body.categoryLabel ?? 'Стикер'),
       String(body.theme ?? 'general'),
@@ -77,7 +77,7 @@ export async function POST(req: NextRequest) {
       body.isFlagship ? 1 : 0,
       body.isCustomizable ? 1 : 0,
       Number(body.sortOrder ?? 50),
-      JSON.stringify(Array.isArray(body.images) ? body.images : ['/images/products/bagts-tom-25000.jpg']),
+      JSON.stringify(Array.isArray(body.images) ? body.images : ['/images/products/tanih-temdeg-60-collection.jpg']),
       JSON.stringify(Array.isArray(body.packageSizes) ? body.packageSizes : []),
       JSON.stringify(Array.isArray(body.colors) ? body.colors : []),
       JSON.stringify(Array.isArray(body.specs) ? body.specs : []),

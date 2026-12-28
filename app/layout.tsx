@@ -6,21 +6,20 @@ import { Footer } from '@/components/Footer';
 import { getSetting } from '@/lib/catalog';
 
 export const metadata: Metadata = {
-  title: 'Sticker House Mongolia & Gift House USA — The Little Wonder World',
+  title: 'Sticker House Mongolia — Цэцэрлэгийн хүүхдийн таних тэмдэг & Захиалгат стикер',
   description:
-    'Хүүхэд бүрийн өөрийн гэсэн гайхамшигт ертөнц — Цэцэрлэгийн хүүхдийн 60 төрлийн таних тэмдэг, усны хамгаалалттай нэрийн стикер болон АНУ-ын Gift House USA онцгой бэлгүүд.',
+    'Sticker House Mongolia — Цэцэрлэгийн хүүхдийн 60 төрлийн таних тэмдэг, усны хамгаалалттай нэрийн стикер, хувцасны индүүддэг стикер болон байгууллагын лого стикер.',
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   const notice = getSetting<{ enabled: boolean; badge: string; text: string; subtext?: string }>('operational_notice', {
     enabled: true,
-    badge: 'Мэдэгдэл',
-    text: 'Sticker House Mongolia & Gift House USA нэгдсэн дэлгүүр.',
+    badge: 'Sticker House Mongolia',
+    text: 'Цэцэрлэгийн хүүхдийн 60 төрлийн таних тэмдэг, усны хамгаалалттай & хувцасны индүүддэг стикер · Утас: 8817-8700',
   });
 
   const contact = getSetting<{
     stickerPhone: string;
-    giftHousePhone: string;
     email: string;
     location: string;
     facebookUrl: string;
@@ -28,12 +27,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     hours: string;
   }>('contact', {
     stickerPhone: '8817-8700',
-    giftHousePhone: '7250-1116',
     email: 'stickerhousemongolia@gmail.com',
-    location: 'Лос Анжелес (АНУ) & Улаанбаатар (Монгол)',
+    location: 'Улаанбаатар хот, Монгол Улс',
     facebookUrl: 'https://www.facebook.com/stickerhousemongolia',
     instagramUrl: 'https://www.instagram.com/stickerhousemongolia',
-    hours: 'Даваа–Бямба',
+    hours: 'Ажлын цагийг эзэмшигч баталгаажуулна',
   });
 
   return (

@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 import { getCurrentUser } from '@/lib/auth';
-import { getSiteSettings, listProducts, listStickerDesigns } from '@/lib/catalog';
+import { getSiteSettings, isFixedPriceProduct, listProducts, listStickerDesigns } from '@/lib/catalog';
 import { getDb, safeJsonParse } from '@/lib/db';
 import { getQPayStatus } from '@/lib/payment';
 
@@ -73,11 +73,12 @@ export async function GET() {
     .filter((o) => o.paymentStatus === 'paid')
     .reduce((acc, o) => acc + o.totalMnt, 0);
 
+  const fixedPriceCount = products.filter((p) => isFixedPriceProduct(p)).length;
   return NextResponse.json({
     stats: {
       productsCount: products.length,
-      stickerCount: products.filter((p) => p.department === 'sticker-house').length,
-      giftHouseCount: products.filter((p) => p.department === 'gift-house').length,
+      fixedPriceCount,
+      quoteOnlyCount: products.length - fixedPriceCount,
       ordersCount: orders.length,
       pendingOrdersCount: orders.filter((o) => o.orderStatus === 'received' || o.orderStatus === 'confirming').length,
       quotesCount: quotes.length,

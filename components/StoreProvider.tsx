@@ -24,7 +24,7 @@ export interface CartItem {
   productId: string;
   slug: string;
   name: string;
-  department: 'sticker-house' | 'gift-house';
+  department: 'sticker-house';
   image: string;
   quantity: number;
   unitPriceMnt: number;
@@ -324,7 +324,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
                 autoFocus
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Таних тэмдэг, нэрийн стикер, KIKO, Victoria's Secret хайх..."
+                placeholder="Таних тэмдэг, нэрийн стикер, усны хамгаалалттай, байгууллагын стикер хайх..."
                 className="w-full bg-transparent text-base text-[#27364D] placeholder:text-slate-400 focus:outline-none"
               />
               <button
@@ -345,7 +345,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
                 searchResults.map((item) => (
                   <Link
                     key={item.id}
-                    href={item.department === 'gift-house' ? `/gift-house/products/${item.slug}` : `/products/${item.slug}`}
+                    href={`/products/${item.slug}`}
                     onClick={() => setSearchOpen(false)}
                     className="flex items-center gap-3.5 p-2.5 rounded-2xl hover:bg-[#F2F9FE] transition"
                   >
@@ -359,7 +359,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
                       <p className="text-xs text-[#5A6B82]">{item.categoryLabel}</p>
                     </div>
                     <span className="text-xs font-extrabold text-[#3E8EC2] shrink-0">
-                      {item.priceMnt ? `${new Intl.NumberFormat('mn-MN').format(item.priceMnt)}₮` : 'Үнийн санал'}
+                      {item.priceMnt ? `${new Intl.NumberFormat('mn-MN').format(item.priceMnt)}₮` : 'Үнийн санал авах'}
                     </span>
                   </Link>
                 ))

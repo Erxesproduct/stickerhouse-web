@@ -1,6 +1,6 @@
 import React from 'react';
 import Link from 'next/link';
-import { CheckCircle2, CreditCard, Droplets, Flame, Package, Plane, ShieldCheck, Wand2 } from 'lucide-react';
+import { CheckCircle2, CreditCard, Droplets, Flame, Package, ShieldCheck, Truck, Wand2 } from 'lucide-react';
 
 export default function HowToOrderPage() {
   return (
@@ -12,8 +12,8 @@ export default function HowToOrderPage() {
           Захиалгын болон стикер наах заавар
         </h1>
         <p className="text-sm sm:text-base text-[#5A6B82] mt-2 max-w-2xl leading-relaxed">
-          Sticker House Mongolia-ийн усны хамгаалалттай нэрийн стикер, хувцасны индүүддэг таних тэмдэг болон Gift
-          House USA-ийн бэлгийг хэрхэн захиалж, зөв хэрэглэх 8 хэсэг бүхий дэлгэрэнгүй заавар.
+          Sticker House Mongolia-ийн цэцэрлэгийн таних тэмдэг, усны хамгаалалттай нэрийн стикер, хувцасны индүүддэг
+          стикер болон байгууллагын захиалгат стикерийг хэрхэн захиалж, зөв наах дэлгэрэнгүй заавар.
         </p>
       </div>
 
@@ -25,10 +25,10 @@ export default function HowToOrderPage() {
           </div>
           <h2 className="font-display font-black text-xl text-[#27364D]">1. Вэбээр захиалах алхмууд</h2>
           <ol className="space-y-2.5 text-sm text-[#4D6078] list-decimal list-inside leading-relaxed">
-            <li>Цэцэрлэгийн таних тэмдэг, стикер багц эсвэл Gift House USA бүтээгдэхүүнээ сонгоно.</li>
-            <li>Хүүхдийн нэр, анги, хүссэн дүрс болон багцын хэмжээгээ оруулна.</li>
-            <li>Сагсанд нэмж, бүртгүүлэхгүйгээр (зочноор) эсвэл бүртгэлээрээ захиалгаа илгээнэ.</li>
-            <li>Захиалгын дугаараар төлбөрөө шилжүүлсний дараа захиалга хэвлэлт/хүргэлтэд орно.</li>
+            <li>Цэцэрлэгийн хүүхдийн таних тэмдэг (60 дүрс) эсвэл хүссэн стикерийн ангиллаа сонгоно.</li>
+            <li>Хүүхдийн нэр, анги/бүлэг, дүрс болон стикерийн төрлөө (усны хамгаалалттай / индүүддэг) сонгоно.</li>
+            <li>Сагсанд нэмж захиалга илгээх эсвэл &ldquo;Үнийн санал авах&rdquo; хүсэлтээ бөглөж илгээнэ.</li>
+            <li>Менежер (8817-8700) үнийн мэдээлэл болон захиалгыг баталгаажуулсны дараа хэвлэлтэд орно.</li>
           </ol>
         </section>
 
@@ -36,11 +36,14 @@ export default function HowToOrderPage() {
           <div className="w-12 h-12 rounded-2xl bg-[#FFF6D8] text-[#B57B00] flex items-center justify-center">
             <Wand2 className="w-6 h-6" />
           </div>
-          <h2 className="font-display font-black text-xl text-[#27364D]">2. Өөрийн стикер бүтээх &amp; Зураг илгээх</h2>
+          <h2 className="font-display font-black text-xl text-[#27364D]">2. Өөрийн загвараар бүтээх &amp; Зураг илгээх</h2>
           <p className="text-sm text-[#4D6078] leading-relaxed">
-            Та <Link href="/create-sticker" className="font-extrabold text-[#3E8EC2] underline">Өөрийн стикер бүтээх</Link>{' '}
-            хэсгээр 60 төрлийн дүрс, фонт, өнгө сонгон урьдчилсан харагдацаа шууд шалгах боломжтой. Мөн өөрийн зураг
-            эсвэл байгууллагын логогоо илгээж үнийн санал авч болно.
+            Та{' '}
+            <Link href="/create-sticker" className="font-extrabold text-[#3E8EC2] underline">
+              Өөрийн загвараар
+            </Link>{' '}
+            хуудсаар 60 төрлийн дүрс, фонт, өнгө сонгон урьдчилсан харагдацаа шууд шалгах боломжтой. Мөн өөрийн зураг
+            эсвэл байгууллагын логогоо байршуулан сагсанд хавсаргах эсвэл үнийн санал авч болно.
           </p>
         </section>
       </div>
@@ -104,25 +107,24 @@ export default function HowToOrderPage() {
               </span>
               <h3 className="font-display font-extrabold text-lg text-[#27364D]">Харандаа, бал, шугам дээр наах</h3>
               <ul className="text-xs text-[#5A6B82] space-y-1.5 leading-relaxed">
-                <li>• 2.5×1.25см жижиг стикерийг харандааны уртын дагуу тэгшлэн наана.</li>
-                <li>• Ном, дэвтэр болон цүнхэнд 5.5×2см том стикерийг наахад илүү тод харагдана.</li>
+                <li>• Жижиг (2.5×1.25см) стикерийг харандааны уртын дагуу тэгшлэн наана.</li>
+                <li>• Ном, дэвтэр болон цүнхэнд том (5.5×2см) стикерийг наахад илүү тод харагдана.</li>
               </ul>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Section 6 & 7: Shipping, Gift House USA & Payments */}
+      {/* Section 6 & 7: Delivery & Payments */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <section className="bg-white rounded-[2rem] border-2 border-[#FFB47C]/60 p-6 sm:p-8 space-y-3">
+        <section className="bg-white rounded-[2rem] border-2 border-[#BFE8D0] p-6 sm:p-8 space-y-3">
           <h2 className="font-display font-black text-xl text-[#27364D] flex items-center gap-2">
-            <Plane className="w-5 h-5 text-[#E57B35]" /> 6. Хүргэлт &amp; Gift House USA карго
+            <Truck className="w-5 h-5 text-[#1D7A4C]" /> 6. Хүргэлт ба авах нөхцөл
           </h2>
           <ul className="space-y-2 text-sm text-[#4D6078] leading-relaxed">
-            <li>• <strong>Sticker House (УБ хот):</strong> Хүргэлт 5,000₮ (Буухиа элч түүхэн тариф).</li>
-            <li>• <strong>Gift House USA:</strong> Лос Анжелес хотоос Улаанбаатарт 7–10 хоногт агаарын каргогоор ирнэ.</li>
-            <li>• <strong>Каргоны тариф:</strong> $10/кг (Монголд ирэхэд төлнө; KIKO багцын карго $10).</li>
-            <li>• <strong>USA LIVE захиалга:</strong> Үйлчилгээний хураамж $10 · Утас: 7250-1116.</li>
+            <li>• <strong>УБ хот дотор хүргэлт:</strong> Хүргэлтийн хугацаа болон тарифыг захиалга баталгаажуулахад тодорхой болгоно.</li>
+            <li>• <strong>Өөрөө ирж авах:</strong> Цэг болон цагийг захиалга бэлэн болмогц утсаар (8817-8700) тохирно.</li>
+            <li>• <strong>Орон нутаг:</strong> Орон нутгийн унаанд дайж илгээх боломжтой.</li>
           </ul>
         </section>
 
@@ -133,7 +135,7 @@ export default function HowToOrderPage() {
           <ul className="space-y-2 text-sm text-[#4D6078] leading-relaxed">
             <li>• <strong>Банкны шилжүүлэг:</strong> Захиалгын дугаараа гүйлгээний утгад бичиж шилжүүлнэ.</li>
             <li>• <strong>QPay:</strong> Албан ёсны merchant API тохиргоо идэвхжсэний дараа шууд QR төлбөр ажиллана.</li>
-            <li>• <strong>Үнийн саналтай бараа:</strong> Менежер тантай холбогдож баталгаажуулсны дараа төлбөр хийнэ.</li>
+            <li>• <strong>Үнийн саналтай захиалга:</strong> Менежер тантай холбогдож үнийг баталгаажуулсны дараа төлбөр хийнэ.</li>
           </ul>
         </section>
       </div>

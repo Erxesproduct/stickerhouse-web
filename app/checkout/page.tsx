@@ -28,6 +28,9 @@ interface PaymentConfig {
     instructions: string;
     isConfigured: boolean;
   };
+  shipping?: {
+    ubDeliveryFeeMnt: number | null;
+  };
 }
 
 export default function CheckoutPage() {
@@ -90,7 +93,11 @@ export default function CheckoutPage() {
     }
   }, [user]);
 
-  const deliveryFeeMnt = deliveryMethod === 'ub_delivery' ? 5000 : 0;
+  const configuredUbFee =
+    payConfig?.shipping?.ubDeliveryFeeMnt !== null && payConfig?.shipping?.ubDeliveryFeeMnt !== undefined
+      ? Number(payConfig.shipping.ubDeliveryFeeMnt)
+      : null;
+  const deliveryFeeMnt = deliveryMethod === 'ub_delivery' && configuredUbFee !== null ? configuredUbFee : 0;
   const grandTotalMnt = subtotalMnt + deliveryFeeMnt;
 
   async function handlePlaceOrder(e: React.FormEvent) {
@@ -175,15 +182,21 @@ export default function CheckoutPage() {
           <div className="rounded-3xl bg-[#FAFAF7] border border-slate-200 p-5 text-left space-y-3">
             <div className="flex justify-between text-sm">
               <span className="text-[#5A6B82]">Барааны дүн:</span>
-              <span className="font-bold">{formatMnt(confirmedOrder.subtotalMnt)}</span>
+              <span className="font-bold">
+                {confirmedOrder.subtotalMnt > 0 ? formatMnt(confirmedOrder.subtotalMnt) : 'Үнийн санал авах'}
+              </span>
             </div>
             <div className="flex justify-between text-sm">
               <span className="text-[#5A6B82]">Хүргэлт:</span>
-              <span className="font-bold">{formatMnt(confirmedOrder.deliveryFeeMnt)}</span>
+              <span className="font-bold">
+                {confirmedOrder.deliveryFeeMnt > 0 ? formatMnt(confirmedOrder.deliveryFeeMnt) : 'Тодруулах / Үнэгүй'}
+              </span>
             </div>
             <div className="flex justify-between text-base border-t border-slate-200 pt-2.5">
               <span className="font-display font-extrabold">Нийт төлөх дүн:</span>
-              <span className="font-display font-black text-xl text-[#27364D]">{formatMnt(confirmedOrder.totalMnt)}</span>
+              <span className="font-display font-black text-xl text-[#27364D]">
+                {confirmedOrder.totalMnt > 0 ? formatMnt(confirmedOrder.totalMnt) : 'Үнийн саналаар'}
+              </span>
             </div>
             {confirmedOrder.hasQuoteItems && (
               <p className="text-xs text-[#8F5B00] bg-[#FFF7DA] p-3 rounded-xl">
@@ -323,7 +336,12 @@ export default function CheckoutPage() {
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 {[
-                  { id: 'ub_delivery', title: 'УБ хот хүргэлт', desc: '5,000₮ (Буухиа элч)', icon: Truck },
+                  {
+                    id: 'ub_delivery',
+                    title: 'УБ хот хүргэлт',
+                    desc: configuredUbFee !== null ? `${formatMnt(configuredUbFee)}` : 'Тарифыг утсаар тодорхойлно',
+                    icon: Truck,
+                  },
                   { id: 'pickup', title: 'Өөрөө ирж авах', desc: 'Үнэгүй (Утсаар тохирно)', icon: MapPin },
                   { id: 'countryside', title: 'Орон нутгийн унаа', desc: 'Унаанд дайж илгээнэ', icon: Sparkles },
                 ].map((opt) => {
@@ -504,15 +522,23 @@ export default function CheckoutPage() {
             <div className="border-t border-slate-100 pt-3 space-y-2 text-sm">
               <div className="flex justify-between">
                 <span className="text-[#5A6B82]">Барааны дүн</span>
-                <span className="font-bold">{formatMnt(subtotalMnt)}</span>
+                <span className="font-bold">{subtotalMnt > 0 ? formatMnt(subtotalMnt) : 'Үнийн санал'}</span>
               </div>
               <div className="flex justify-between">
                 <span className="text-[#5A6B82]">Хүргэлт</span>
-                <span className="font-bold">{formatMnt(deliveryFeeMnt)}</span>
+                <span className="font-bold">
+                  {deliveryMethod === 'ub_delivery'
+                    ? configuredUbFee !== null
+                      ? formatMnt(configuredUbFee)
+                      : 'Баталгаажуулахад тодорхойлно'
+                    : '0₮'}
+                </span>
               </div>
               <div className="flex justify-between text-base pt-2 border-t border-slate-100">
                 <span className="font-display font-extrabold">Нийт дүн</span>
-                <span className="font-display font-black text-xl text-[#27364D]">{formatMnt(grandTotalMnt)}</span>
+                <span className="font-display font-black text-xl text-[#27364D]">
+                  {grandTotalMnt > 0 ? formatMnt(grandTotalMnt) : 'Үнийн санал авах'}
+                </span>
               </div>
             </div>
 

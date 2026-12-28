@@ -9,7 +9,7 @@ export interface CartItemView {
   productId: string;
   slug: string;
   name: string;
-  department: 'sticker-house' | 'gift-house';
+  department: 'sticker-house';
   image: string;
   quantity: number;
   unitPriceMnt: number;
@@ -67,7 +67,7 @@ function loadCart(cartKey: string): { items: CartItemView[]; subtotalMnt: number
       productId: String(r.product_id),
       slug: String(r.slug),
       name: String(r.name),
-      department: r.department as 'sticker-house' | 'gift-house',
+      department: 'sticker-house',
       image: images[0] ?? '/images/brand-logo.jpg',
       quantity,
       unitPriceMnt,
@@ -131,7 +131,9 @@ export async function POST(req: NextRequest) {
   if (body.customization && typeof body.customization === 'object') {
     for (const [k, v] of Object.entries(body.customization)) {
       if (v !== undefined && v !== null && String(v).trim() !== '') {
-        customization[k] = String(v).trim().slice(0, 300);
+        const raw = String(v).trim();
+        // Preserve full data URLs or upload paths for uploadedFileUrl (capped at 3MB), slice normal text to 300 chars
+        customization[k] = k === 'uploadedFileUrl' ? raw.slice(0, 3_000_000) : raw.slice(0, 300);
       }
     }
   }

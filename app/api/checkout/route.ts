@@ -132,8 +132,12 @@ export async function POST(req: NextRequest) {
     });
   }
 
-  const shippingCfg = getSetting<{ ubDeliveryFeeMnt: number }>('shipping', { ubDeliveryFeeMnt: 5000 });
-  const deliveryFeeMnt = deliveryMethod === 'ub_delivery' ? Number(shippingCfg.ubDeliveryFeeMnt ?? 5000) : 0;
+  const shippingCfg = getSetting<{ ubDeliveryFeeMnt: number | null }>('shipping', { ubDeliveryFeeMnt: null });
+  const configuredUbFee =
+    shippingCfg.ubDeliveryFeeMnt !== null && shippingCfg.ubDeliveryFeeMnt !== undefined && Number(shippingCfg.ubDeliveryFeeMnt) >= 0
+      ? Number(shippingCfg.ubDeliveryFeeMnt)
+      : 0;
+  const deliveryFeeMnt = deliveryMethod === 'ub_delivery' ? configuredUbFee : 0;
   const totalMnt = subtotalMnt + deliveryFeeMnt;
 
   const orderId = crypto.randomUUID();

@@ -15,7 +15,7 @@ function mapProductRow(row: Record<string, unknown>): ProductRecord {
     slug: String(row.slug),
     name: String(row.name),
     subtitle: String(row.subtitle ?? ''),
-    department: row.department as 'sticker-house' | 'gift-house',
+    department: 'sticker-house',
     category: String(row.category),
     categoryLabel: String(row.category_label),
     theme: String(row.theme ?? 'general'),
@@ -43,7 +43,7 @@ function mapProductRow(row: Record<string, unknown>): ProductRecord {
 }
 
 export function listProducts(filters?: {
-  department?: 'sticker-house' | 'gift-house';
+  department?: 'sticker-house';
   category?: string;
   theme?: string;
   search?: string;

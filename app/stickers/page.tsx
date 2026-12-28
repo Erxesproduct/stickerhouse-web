@@ -16,8 +16,8 @@ export default async function StickersPage({
     <CatalogBrowser
       department="sticker-house"
       basePath="/stickers"
-      title="Sticker House — Хүүхдийн стикерийн дэлгүүр"
-      subtitle="Цэцэрлэгийн хүүхдийн 60 төрлийн таних тэмдэг (гол бүтээгдэхүүн), усны хамгаалалттай нэрийн стикер, сургуулийн иж бүрэн багц болон байгууллагын B2B стикерүүд."
+      title="Sticker House Mongolia — Бүх бүтээгдэхүүн"
+      subtitle="Цэцэрлэгийн хүүхдийн 60 төрлийн таних тэмдэг (гол бүтээгдэхүүн), хувийн нэртэй стикер, усны хамгаалалттай стикер, хувцасны индүүддэг стикер болон байгууллагын B2B стикер."
       categories={STICKER_CATEGORIES}
       products={products}
       initialCategory={sp.category || 'all'}
