@@ -103,6 +103,7 @@ const CUSTOM_DESIGN_LINKS = [
 
 const TOP_QUICK_LINKS = [
   { href: '/', label: 'Нүүр', icon: Home },
+  { href: '/tanih-temdeg', label: '75 таних тэмдэг', icon: Award },
   { href: '/how-to-order', label: 'Захиалгын заавар', icon: Info },
   { href: '/about', label: 'Бидний тухай', icon: Sparkles },
   { href: '/contact', label: 'Холбоо барих', icon: Phone },
@@ -139,8 +140,8 @@ export function Navbar() {
         {/* LEFT: Brand Logo */}
         <div className="justify-self-start min-w-0">
           <Link href="/" className="inline-flex items-center gap-2 sm:gap-2.5 group min-w-0">
-            <div className="relative w-9 h-9 sm:w-11 sm:h-11 rounded-2xl overflow-hidden border-2 border-[#BFE3F8] shadow-sm group-hover:scale-105 transition shrink-0">
-              <img src="/images/brand-logo.jpg" alt="Sticker House Mongolia" className="w-full h-full object-cover" />
+            <div className="relative w-9 h-9 sm:w-11 sm:h-11 rounded-2xl overflow-hidden border-2 border-[#BFE3F8] shadow-sm group-hover:scale-105 transition shrink-0 bg-white">
+              <img src="/images/brand-logo.svg" alt="Sticker House Mongolia" className="w-full h-full object-contain" />
             </div>
             <div className="leading-tight min-w-0">
               <span className="block font-display font-black text-sm sm:text-base tracking-tight text-[#27364D] whitespace-nowrap">
@@ -309,23 +310,23 @@ export function Navbar() {
 
                   {/* Flagship Highlight */}
                   <Link
-                    href="/products/tsetserlegiin-tanih-temdeg"
+                    href="/tanih-temdeg"
                     onClick={() => setMenuOpen(false)}
                     className="flex items-center gap-3.5 p-3 rounded-2xl bg-gradient-to-r from-[#FFF8DF] to-[#FFFDF5] border-2 border-[#FFD76A] hover:shadow-md transition group"
                   >
                     <img
                       src="/images/hero-tanih-temdeg-sheet.jpg"
-                      alt="Цэцэрлэгийн хүүхдийн таних тэмдэг"
+                      alt="Цэцэрлэгийн хүүхдийн 75 төрлийн таних тэмдэг"
                       className="w-20 h-16 rounded-xl object-cover border border-white shadow-sm shrink-0"
                     />
                     <div className="min-w-0">
-                      <span className="inline-block text-[10px] font-black uppercase tracking-wider text-[#B57B00]">
-                        ★ Гол бүтээгдэхүүн
+                      <span className="inline-block text-[11px] font-black uppercase tracking-wider text-[#B57B00]">
+                        ★ 75 монгол дүрс · Тусгай хуудас
                       </span>
                       <p className="font-display font-black text-sm text-[#27364D] leading-snug group-hover:text-[#1D5B85]">
                         Цэцэрлэгийн хүүхдийн таних тэмдэг
                       </p>
-                      <p className="text-[11px] text-[#5A6B82] mt-0.5">75 монгол дүрс · Усны хамгаалалттай &amp; Индүүддэг</p>
+                      <p className="text-[11px] text-[#5A6B82] mt-0.5">5 ангиллаар 75 дүрс харах &amp; сонгох →</p>
                     </div>
                   </Link>
 
@@ -458,15 +459,28 @@ export function Navbar() {
               </Link>
 
               <div className="space-y-1.5">
-                <Link
-                  href="/"
-                  onClick={() => setMenuOpen(false)}
-                  className={`block px-4 py-2.5 rounded-2xl font-display font-extrabold text-sm ${
-                    isActive('/') ? 'bg-[#E6F4FC] text-[#1D5B85]' : 'bg-white text-[#27364D] border border-slate-100'
-                  }`}
-                >
-                  Нүүр
-                </Link>
+                <div className="grid grid-cols-2 gap-1.5">
+                  <Link
+                    href="/"
+                    onClick={() => setMenuOpen(false)}
+                    className={`block text-center px-3 py-2.5 rounded-2xl font-display font-extrabold text-sm ${
+                      isActive('/') ? 'bg-[#E6F4FC] text-[#1D5B85]' : 'bg-white text-[#27364D] border border-slate-100'
+                    }`}
+                  >
+                    Нүүр
+                  </Link>
+                  <Link
+                    href="/tanih-temdeg"
+                    onClick={() => setMenuOpen(false)}
+                    className={`block text-center px-3 py-2.5 rounded-2xl font-display font-extrabold text-sm ${
+                      isActive('/tanih-temdeg')
+                        ? 'bg-[#FFF4CC] text-[#8F5B00] border border-[#FFD76A]'
+                        : 'bg-[#FFFDF2] text-[#27364D] border border-[#FFD76A]/80'
+                    }`}
+                  >
+                    75 таних тэмдэг
+                  </Link>
+                </div>
 
                 {/* Accordion 1: Бүтээгдэхүүн */}
                 <div className="rounded-2xl bg-white border border-slate-200/70 overflow-hidden">

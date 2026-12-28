@@ -52,7 +52,7 @@ export function ProductCard({ product }: ProductCardProps) {
         <div className="relative aspect-[4/3] bg-[#F5F8FB] overflow-hidden">
           <Link href={detailHref} className="block w-full h-full">
             <img
-              src={product.images[0] || '/images/brand-logo.jpg'}
+              src={product.images[0] || '/images/brand-logo.svg'}
               alt={product.name}
               className="w-full h-full object-cover group-hover:scale-105 transition duration-500"
             />
@@ -165,7 +165,7 @@ export function ProductCard({ product }: ProductCardProps) {
           >
             <div className="aspect-square sm:aspect-auto bg-[#F5F8FB] relative">
               <img
-                src={product.images[0] || '/images/brand-logo.jpg'}
+                src={product.images[0] || '/images/brand-logo.svg'}
                 alt={product.name}
                 className="w-full h-full object-cover"
               />

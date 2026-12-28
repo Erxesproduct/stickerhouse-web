@@ -11,9 +11,10 @@ interface HomeSymbolShowcaseProps {
 }
 
 export function HomeSymbolShowcase({ designs }: HomeSymbolShowcaseProps) {
-  const [themeFilter, setThemeFilter] = useState('all');
+  const [themeFilter, setThemeFilter] = useState('mongolian-heritage');
   const [search, setSearch] = useState('');
   const [selectedId, setSelectedId] = useState(designs[0]?.id ?? 'sym-01');
+  const activePillClass = 'bg-[#27364D] text-white border-[#27364D]';
 
   // 5. Орчин үед нэмэгдэж буй хэлбэрүүд (live interactive options)
   const [colorComboId, setColorComboId] = useState<(typeof SYMBOL_COLOR_COMBOS)[number]['id']>('default');
@@ -87,7 +88,7 @@ export function HomeSymbolShowcase({ designs }: HomeSymbolShowcaseProps) {
           src={sym.imageUrl || `/images/symbols/${sym.id}.svg`}
           alt={`${sym.name} (#${numStr})`}
           loading="lazy"
-          className="w-16 h-16 sm:w-18 sm:h-18 object-contain group-hover:scale-105 transition shrink-0"
+          className="w-14 h-14 sm:w-16 sm:h-16 object-contain group-hover:scale-105 transition shrink-0"
         />
         <span className="text-[11px] font-extrabold text-[#27364D] leading-tight text-center break-words w-full mt-1">
           {sym.name}
@@ -97,9 +98,9 @@ export function HomeSymbolShowcase({ designs }: HomeSymbolShowcaseProps) {
   };
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-4">
       {/* Category Filter Bar + Search */}
-      <div className="bg-white rounded-3xl border-2 border-[#BFE3F8] p-4 sm:p-5 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+      <div className="bg-white rounded-3xl border-2 border-[#BFE3F8] p-3.5 sm:p-4 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-3">
         <div className="flex flex-wrap gap-1.5">
           {SYMBOL_THEME_FILTERS.map((f) => {
             const active = themeFilter === f.slug;
@@ -110,7 +111,7 @@ export function HomeSymbolShowcase({ designs }: HomeSymbolShowcaseProps) {
                 onClick={() => setThemeFilter(f.slug)}
                 className={`px-3.5 py-2 rounded-full text-xs font-display font-extrabold border-2 transition cursor-pointer ${
                   active
-                    ? 'bg-[#27364D] text-white border-[#27364D]'
+                    ? activePillClass
                     : 'bg-[#FAFAF7] text-[#27364D] border-slate-200 hover:border-[#5CA8D6]'
                 }`}
               >
@@ -316,7 +317,7 @@ export function HomeSymbolShowcase({ designs }: HomeSymbolShowcaseProps) {
                   onClick={() => setStickerFinish(mode)}
                   className={`px-2.5 py-1 rounded-full text-[11px] font-extrabold border transition cursor-pointer capitalize ${
                     stickerFinish === mode
-                      ? 'bg-[#27364D] text-white border-[#27364D]'
+                      ? activePillClass
                       : 'bg-[#FAFAF7] text-[#4D6078] border-slate-200'
                   }`}
                 >

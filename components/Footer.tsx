@@ -15,17 +15,17 @@ interface FooterProps {
 
 export function Footer({ contact }: FooterProps) {
   return (
-    <footer className="mt-20 bg-[#27364D] text-[#E6EFF7] relative overflow-hidden">
+    <footer className="mt-10 bg-[#27364D] text-[#E6EFF7] relative overflow-hidden">
       <div className="h-2 w-full bg-gradient-to-r from-[#BFE3F8] via-[#FFD76A] via-50% to-[#BFE8D0]" />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-14 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
         {/* Brand Column */}
-        <div className="space-y-4">
+        <div className="space-y-3">
           <div className="flex items-center gap-3">
             <img
-              src="/images/brand-logo.jpg"
+              src="/images/brand-logo.svg"
               alt="Sticker House Mongolia"
-              className="w-12 h-12 rounded-2xl object-cover border-2 border-[#FFD76A]"
+              className="w-11 h-11 rounded-2xl object-contain bg-white border-2 border-[#FFD76A]"
             />
             <div>
               <p className="font-display font-black text-lg text-white leading-tight">Sticker House</p>
@@ -33,7 +33,7 @@ export function Footer({ contact }: FooterProps) {
             </div>
           </div>
           <p className="text-sm text-[#C7D7E8] leading-relaxed">
-            Цэцэрлэгийн хүүхдийн 60 төрлийн таних тэмдэг, усны хамгаалалттай нэрийн стикер, хувцасны индүүддэг
+            Цэцэрлэгийн хүүхдийн 75 төрлийн монгол таних тэмдэг, усны хамгаалалттай нэрийн стикер, хувцасны индүүддэг
             стикер болон байгууллагын захиалгат лого хэвлэл.
           </p>
           <div className="flex items-center gap-2.5 pt-1">
@@ -64,10 +64,15 @@ export function Footer({ contact }: FooterProps) {
             <Sparkles className="w-4 h-4 text-[#FFD76A]" />
             Бүтээгдэхүүн
           </h3>
-          <ul className="space-y-2.5 text-sm text-[#C7D7E8]">
+          <ul className="space-y-2 text-sm text-[#C7D7E8]">
             <li>
-              <Link href="/products/tsetserlegiin-tanih-temdeg" className="hover:text-[#FFD76A] transition font-bold text-white">
-                Цэцэрлэгийн хүүхдийн таних тэмдэг
+              <Link href="/tanih-temdeg" className="hover:text-[#FFD76A] transition font-bold text-white">
+                75 төрлийн таних тэмдэг үзэх
+              </Link>
+            </li>
+            <li>
+              <Link href="/products/tsetserlegiin-tanih-temdeg" className="hover:text-[#FFD76A] transition">
+                Цэцэрлэгийн таних тэмдэг захиалах
               </Link>
             </li>
             <li>

@@ -48,6 +48,7 @@ async function run() {
   // 1. All active Sticker House Mongolia routes return HTTP 200
   const routes = [
     '/',
+    '/tanih-temdeg',
     '/stickers',
     '/stickers/tanih-temdeg',
     '/stickers/name-stickers',
@@ -112,22 +113,26 @@ async function run() {
     'Verified in SSR HTML'
   );
 
-  // 4. Verify 75 authentic Mongolian kindergarten symbols & hero image
+  // 4. Verify 75 authentic Mongolian kindergarten symbols on dedicated /tanih-temdeg page, flagship page, SVG assets & brand logo
+  const symbolsPageHtml = await (await fetch(`${BASE}/tanih-temdeg`)).text();
   const flagshipHtml = await (await fetch(`${BASE}/products/tsetserlegiin-tanih-temdeg`)).text();
   const sym1 = await fetch(`${BASE}/images/symbols/sym-01.svg`);
   const sym75 = await fetch(`${BASE}/images/symbols/sym-75.svg`);
   const heroImg = await fetch(`${BASE}/images/hero-kids-stickers.jpg`);
+  const brandLogo = await fetch(`${BASE}/images/brand-logo.svg`);
   check(
-    'All 75 authentic Mongolian symbols (Хурга..Ном), SVG assets & hero image load',
+    'All 75 authentic Mongolian symbols on /tanih-temdeg, SVG assets, brand logo & hero image load',
     flagshipHtml.includes('/images/symbols/sym-01.svg') &&
       flagshipHtml.includes('/images/symbols/sym-75.svg') &&
-      homeHtml.includes('Монгол гэр') &&
-      homeHtml.includes('Морин хуур') &&
-      homeHtml.includes('Орчин үед нэмэгдэж буй хэлбэрүүд') &&
+      homeHtml.includes('/tanih-temdeg') &&
+      symbolsPageHtml.includes('Монгол гэр') &&
+      symbolsPageHtml.includes('Морин хуур') &&
+      symbolsPageHtml.includes('Орчин үед нэмэгдэж буй хэлбэрүүд') &&
       sym1.status === 200 &&
       sym75.status === 200 &&
-      heroImg.status === 200,
-    `sym-01=${sym1.status}, sym-75=${sym75.status}, hero=${heroImg.status}`
+      heroImg.status === 200 &&
+      brandLogo.status === 200,
+    `sym-01=${sym1.status}, sym-75=${sym75.status}, hero=${heroImg.status}, logo=${brandLogo.status}`
   );
 
   // 5. Upload custom artwork image

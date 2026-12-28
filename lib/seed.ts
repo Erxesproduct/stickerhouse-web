@@ -810,7 +810,7 @@ function seedSettings(db: DatabaseSync, replaceExisting: boolean) {
       primaryCtaLabel: 'Таних тэмдэг захиалах',
       primaryCtaHref: '/products/tsetserlegiin-tanih-temdeg',
       secondaryCtaLabel: '75 дүрс үзэх',
-      secondaryCtaHref: '#symbols-60',
+      secondaryCtaHref: '/tanih-temdeg',
     },
     shipping: {
       ubDeliveryFeeMnt: null,
@@ -837,7 +837,7 @@ function seedSettings(db: DatabaseSync, replaceExisting: boolean) {
     faq: [
       {
         q: 'Цэцэрлэгийн хүүхдийн таних тэмдэг хэдэн төрлийн дүрстэй вэ?',
-        a: 'Нийт 60 төрлийн хүүхдэд ээлтэй өнгөлөг дүрсээс сонгох боломжтой. Усны сав, аяга, шүүгээ, гуталд наах усны хамгаалалттай стикер болон хувцсанд индүүдэж наадаг төрлөөр гарна.',
+        a: 'Монгол ахуй, байгаль амьтан, жимс хүнсний ногоо, тээврийн хэрэгсэл ба тоглоомын нийт 75 төрлийн өнгөлөг дүрсээс сонгох боломжтой. Усны хамгаалалттай, хувцсанд индүүддэг болон оёдог төрлөөр гарна.',
       },
       {
         q: 'Стикер усаар угаахад хуурч унах уу?',
@@ -863,8 +863,8 @@ function seedSettings(db: DatabaseSync, replaceExisting: boolean) {
     social_gallery: [
       {
         id: 'soc-1',
-        title: '60 төрлийн цэцэрлэгийн таних тэмдэг',
-        image: '/images/products/tanih-temdeg-60-collection.jpg',
+        title: '75 төрлийн цэцэрлэгийн таних тэмдэг',
+        image: '/images/hero-tanih-temdeg-sheet.jpg',
         platform: 'Facebook',
         url: 'https://www.facebook.com/stickerhousemongolia',
         tag: 'Таних тэмдэг',

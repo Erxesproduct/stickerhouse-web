@@ -11,7 +11,6 @@ import {
   Facebook,
   Flame,
   Instagram,
-  Layers,
   Mail,
   Palette,
   Phone,
@@ -19,16 +18,9 @@ import {
   Sparkles,
   Wand2,
 } from 'lucide-react';
-import {
-  formatMnt,
-  getSetting,
-  isFixedPriceProduct,
-  listProducts,
-  listStickerDesigns,
-} from '@/lib/catalog';
-import { ProductCard } from '@/components/ProductCard';
+import { getSetting, listProducts, listStickerDesigns } from '@/lib/catalog';
 import { FaqAccordion } from '@/components/FaqAccordion';
-import { HomeSymbolShowcase } from '@/components/HomeSymbolShowcase';
+import { HomeCatalogSection } from '@/components/HomeCatalogSection';
 
 export const dynamic = 'force-dynamic';
 
@@ -45,11 +37,11 @@ export default function HomePage() {
     badge: 'STICKER HOUSE MONGOLIA · ГОЛ БҮТЭЭГДЭХҮҮН',
     headline: 'Цэцэрлэгийн хүүхдийн таних тэмдэг',
     subheadline:
-      '60 өнгөлөг дүрсээс сонгон хүүхдийнхээ усны сав, аяга, гутал, шүүгээ болон хувцсыг андуурахгүй ялгах усны хамгаалалттай ба индүүдэж наадаг таних тэмдэг захиалаарай.',
+      '75 өнгөлөг монгол дүрсээс сонгон хүүхдийнхээ усны сав, аяга, гутал, шүүгээ болон хувцсыг андуурахгүй ялгах усны хамгаалалттай, индүүддэг, оёдог таних тэмдэг захиалаарай.',
     primaryCtaLabel: 'Таних тэмдэг захиалах',
     primaryCtaHref: '/products/tsetserlegiin-tanih-temdeg',
-    secondaryCtaLabel: '60 дүрс үзэх',
-    secondaryCtaHref: '#symbols-60',
+    secondaryCtaLabel: '75 дүрс үзэх',
+    secondaryCtaHref: '/tanih-temdeg',
   });
 
   const faqItems = getSetting<Array<{ q: string; a: string }>>('faq', []);
@@ -75,7 +67,12 @@ export default function HomePage() {
   const allProducts = listProducts({ department: 'sticker-house' });
   const designs = listStickerDesigns(true);
 
-  // Core 9 pricing/package lines ordered clearly for Section 3
+  // Compact preview of 8 iconic symbols across all 4 Mongolian categories (links to dedicated /tanih-temdeg page)
+  const previewSymbolIds = ['sym-01', 'sym-06', 'sym-07', 'sym-17', 'sym-32', 'sym-42', 'sym-57', 'sym-66'];
+  const previewSymbols = previewSymbolIds
+    .map((id) => designs.find((d) => d.id === id))
+    .filter((d): d is NonNullable<typeof d> => Boolean(d));
+
   const pricingProductSlugs = [
     'tsetserlegiin-tanih-temdeg',
     'stiker-bagts-jijig',
@@ -91,684 +88,440 @@ export default function HomePage() {
     .map((slug) => allProducts.find((p) => p.slug === slug))
     .filter((p): p is NonNullable<typeof p> => Boolean(p));
 
-  const featuredProducts = allProducts.filter((p) => p.isFeatured).slice(0, 6);
+  const featuredProducts = allProducts.filter((p) => p.isFeatured).slice(0, 4);
+  const secondaryHref = hero.secondaryCtaHref === '#symbols-60' ? '/tanih-temdeg' : hero.secondaryCtaHref;
 
   return (
     <div className="overflow-x-clip">
       {/* ============================================================
-          SECTION 1: MAIN HERO — KINDERGARTEN IDENTIFICATION STICKERS
+          SECTION 1: COMPACT HERO — STICKER HOUSE MONGOLIA
          ============================================================ */}
-      <section className="relative pt-8 pb-14 sm:pt-12 sm:pb-20 overflow-hidden bg-gradient-to-b from-[#E8F6FE] via-[#F4FAFE] to-[#FAFAF7]">
+      <section className="relative pt-4 pb-8 sm:pt-7 sm:pb-11 overflow-hidden bg-gradient-to-b from-[#E8F6FE] via-[#F4FAFE] to-[#FAFAF7]">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute top-0 left-0 w-60 h-60 rounded-full bg-[#FFD76A]/20 blur-3xl"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute top-10 right-0 w-64 h-64 rounded-full bg-[#BFE8D0]/30 blur-3xl"
+          className="pointer-events-none absolute top-0 left-0 w-52 h-52 rounded-full bg-[#FFD76A]/20 blur-3xl"
         />
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 relative z-10">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
             {/* Left Copy */}
-            <div className="lg:col-span-6 space-y-6">
-              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border-2 border-[#FFD76A] shadow-sm">
-                <Award className="w-4 h-4 text-[#D99B00]" />
-                <span className="text-xs font-display font-black tracking-wider uppercase text-[#27364D]">
+            <div className="lg:col-span-6 space-y-4">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white border-2 border-[#FFD76A] shadow-sm">
+                <Award className="w-3.5 h-3.5 text-[#D99B00]" />
+                <span className="text-[11px] font-display font-black tracking-wider uppercase text-[#27364D]">
                   {hero.badge}
                 </span>
               </div>
 
-              <h1 className="font-display font-black text-4xl sm:text-5xl lg:text-[52px] leading-[1.08] tracking-tight text-[#27364D]">
+              <h1 className="font-display font-black text-3xl sm:text-4xl lg:text-[46px] leading-[1.08] tracking-tight text-[#27364D]">
                 {hero.headline}
-                <span className="block text-[#3E8EC2] text-2xl sm:text-3xl mt-2.5 font-extrabold">
+                <span className="block text-[#3E8EC2] text-lg sm:text-2xl mt-1.5 font-extrabold">
                   75 монгол дүрс · Усны хамгаалалттай, Индүүддэг &amp; Оёдог
                 </span>
               </h1>
 
-              <p className="text-base sm:text-lg text-[#4D6078] leading-relaxed max-w-xl">{hero.subheadline}</p>
+              <p className="text-sm sm:text-base text-[#4D6078] leading-relaxed max-w-xl">{hero.subheadline}</p>
 
               {/* Primary CTAs */}
-              <div className="flex flex-wrap items-center gap-3 pt-1">
+              <div className="flex flex-wrap items-center gap-2.5 pt-0.5">
                 <Link
                   href={hero.primaryCtaHref}
-                  className="wonder-btn-sun px-6 py-3.5 text-sm sm:text-base inline-flex items-center gap-2"
+                  className="wonder-btn-sun px-5 py-3 text-sm inline-flex items-center gap-1.5"
                 >
-                  <Award className="w-5 h-5" />
+                  <Award className="w-4 h-4" />
                   {hero.primaryCtaLabel}
                 </Link>
-                <a
-                  href={hero.secondaryCtaHref}
-                  className="wonder-btn-primary px-6 py-3.5 text-sm sm:text-base inline-flex items-center gap-2"
+                <Link
+                  href={secondaryHref}
+                  className="wonder-btn-primary px-5 py-3 text-sm inline-flex items-center gap-1.5"
                 >
-                  <Sparkles className="w-5 h-5" />
+                  <Sparkles className="w-4 h-4" />
                   {hero.secondaryCtaLabel}
-                </a>
+                </Link>
                 <Link
                   href="/create-sticker"
-                  className="wonder-btn-outline px-5 py-3.5 text-sm sm:text-base inline-flex items-center gap-1.5"
+                  className="wonder-btn-outline px-4 py-3 text-sm inline-flex items-center gap-1.5"
                 >
                   Өөрийн загвараар
                   <ArrowRight className="w-4 h-4" />
                 </Link>
               </div>
 
-              {/* Verified Flagship Highlights (No unverified discounts) */}
-              <div className="grid grid-cols-3 gap-3 pt-2 max-w-lg">
-                <div className="rounded-2xl bg-white/95 border border-[#FFD76A] p-3 text-center shadow-sm">
-                  <p className="font-display font-black text-xl text-[#B57B00]">75</p>
-                  <p className="text-[11px] font-bold text-[#5A6B82] mt-0.5">Монгол таних тэмдэг</p>
+              {/* Compact 3 Highlight Chips */}
+              <div className="grid grid-cols-3 gap-2.5 pt-1 max-w-md">
+                <div className="rounded-2xl bg-white/95 border border-[#FFD76A] py-2 px-2.5 text-center shadow-sm">
+                  <p className="font-display font-black text-lg text-[#B57B00]">75</p>
+                  <p className="text-[11px] font-bold text-[#5A6B82]">Монгол дүрс</p>
                 </div>
-                <div className="rounded-2xl bg-white/95 border border-[#BFE3F8] p-3 text-center shadow-sm">
-                  <p className="font-display font-black text-xl text-[#1D5B85]">Усны</p>
-                  <p className="text-[11px] font-bold text-[#5A6B82] mt-0.5">Хамгаалалттай винил</p>
+                <div className="rounded-2xl bg-white/95 border border-[#BFE3F8] py-2 px-2.5 text-center shadow-sm">
+                  <p className="font-display font-black text-lg text-[#1D5B85]">Усны</p>
+                  <p className="text-[11px] font-bold text-[#5A6B82]">Хамгаалалттай</p>
                 </div>
-                <div className="rounded-2xl bg-white/95 border border-[#BFE8D0] p-3 text-center shadow-sm">
-                  <p className="font-display font-black text-xl text-[#1D7A4C]">15 сек</p>
-                  <p className="text-[11px] font-bold text-[#5A6B82] mt-0.5">Индүүддэг &amp; Оёдог</p>
+                <div className="rounded-2xl bg-white/95 border border-[#BFE8D0] py-2 px-2.5 text-center shadow-sm">
+                  <p className="font-display font-black text-lg text-[#1D7A4C]">15 сек</p>
+                  <p className="text-[11px] font-bold text-[#5A6B82]">Индүүддэг</p>
                 </div>
               </div>
             </div>
 
-            {/* Right Visual Stage: Bright User-Selected Sticker Showcase + Mongolian Symbols */}
-            <div className="lg:col-span-6 space-y-3.5">
-              <div className="relative rounded-[2.25rem] overflow-hidden border-4 border-white shadow-2xl bg-white">
+            {/* Right Visual Stage: Bright Kids Sticker Photo */}
+            <div className="lg:col-span-6">
+              <div className="relative rounded-[2rem] overflow-hidden border-4 border-white shadow-xl bg-white">
                 <img
                   src="/images/hero-kids-stickers.jpg"
                   alt="Sticker House Mongolia — Хүүхдийн өнгөлөг стикер болон цэцэрлэгийн таних тэмдэг"
-                  className="w-full aspect-[4/3] object-cover"
+                  className="w-full aspect-[16/11] object-cover"
                 />
-                <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#27364D]/85 via-[#27364D]/35 to-transparent" />
-                <div className="absolute bottom-4 inset-x-4 flex items-center justify-between gap-3">
+                <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#27364D]/85 via-[#27364D]/35 to-transparent" />
+                <div className="absolute bottom-3.5 inset-x-4 flex items-center justify-between gap-3">
                   <div className="text-white">
                     <span className="inline-block px-2.5 py-0.5 rounded-full bg-[#FFD76A] text-[#27364D] text-[11px] font-black">
                       STICKER HOUSE MONGOLIA
                     </span>
-                    <p className="font-display font-black text-base sm:text-lg mt-1 leading-snug">
+                    <p className="font-display font-black text-sm sm:text-base mt-0.5 leading-snug">
                       Цэцэрлэгийн хүүхдийн 75 төрлийн таних тэмдэг
                     </p>
                   </div>
                   <Link
-                    href="/products/tsetserlegiin-tanih-temdeg"
-                    className="hidden sm:inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-[#FFD76A] text-[#27364D] font-display font-black text-xs shadow-lg hover:scale-105 transition shrink-0"
+                    href="/tanih-temdeg"
+                    className="hidden sm:inline-flex items-center gap-1 px-4 py-2 rounded-full bg-[#FFD76A] text-[#27364D] font-display font-black text-xs shadow-lg hover:scale-105 transition shrink-0"
                   >
-                    Захиалах <ArrowRight className="w-3.5 h-3.5" />
+                    75 дүрс үзэх <ArrowRight className="w-3.5 h-3.5" />
                   </Link>
                 </div>
               </div>
+            </div>
+          </div>
+        </div>
+      </section>
 
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                <a
-                  href="#symbols-60"
-                  className="rounded-3xl overflow-hidden border-2 border-white shadow-md bg-white flex items-center gap-2.5 p-2.5 hover:border-[#FFD76A] transition"
+      {/* ============================================================
+          SECTION 2: COMPACT LINK BANNER TO DEDICATED /tanih-temdeg PAGE
+         ============================================================ */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 py-5">
+        <div className="rounded-3xl bg-white border-2 border-[#FFD76A] p-4 sm:p-5 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div className="space-y-2 min-w-0">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#FFF6D8] text-[#B57B00] text-[11px] font-black">
+                <Sparkles className="w-3 h-3" /> 5 АНГИЛАЛ · 75 ДҮРС
+              </span>
+              <h2 className="font-display font-black text-lg sm:text-xl text-[#27364D]">
+                Цэцэрлэгийн хүүхдийн таних тэмдгүүд тусдаа хуудсанд
+              </h2>
+            </div>
+            <p className="text-xs text-[#5A6B82]">
+              Монгол ахуй, байгаль амьтад, жимс ногоо, тээвэр &amp; тоглоом болон үсэг/тоо, өнгөний хослол, нэртэй
+              стикерийн бүрэн сонголтыг тусгай хуудсаас хялбар үзээрэй.
+            </p>
+            <div className="flex items-center gap-1.5 overflow-x-auto pb-0.5">
+              {previewSymbols.map((sym) => (
+                <Link
+                  key={sym.id}
+                  href={`/tanih-temdeg`}
+                  title={sym.name}
+                  className="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-[#FAFAF7] border border-slate-200 hover:border-[#5CA8D6] p-1 flex items-center justify-center shrink-0 transition hover:scale-105"
                 >
                   <img
-                    src="/images/hero-tanih-temdeg-sheet.jpg"
-                    alt="Монгол цэцэрлэгийн таних тэмдгийн дүрсүүд"
-                    className="w-14 h-14 rounded-2xl object-cover shrink-0 border border-slate-100"
+                    src={sym.imageUrl || `/images/symbols/${sym.id}.svg`}
+                    alt={sym.name}
+                    className="w-full h-full object-contain"
                   />
-                  <div className="min-w-0">
-                    <p className="font-display font-extrabold text-xs text-[#27364D] leading-snug">
-                      75 монгол дүрс
-                    </p>
-                    <p className="text-[11px] font-semibold text-[#B57B00] mt-0.5">5 ангиллаар үзэх</p>
-                  </div>
-                </a>
-                <div className="rounded-3xl overflow-hidden border-2 border-white shadow-md bg-white flex items-center gap-2.5 p-2.5">
-                  <img
-                    src="/images/products/tanih-temdeg-waterbottle.jpg"
-                    alt="Усны сав дээрх таних тэмдэг"
-                    className="w-14 h-14 rounded-2xl object-cover shrink-0"
-                  />
-                  <div className="min-w-0">
-                    <p className="font-display font-extrabold text-xs text-[#27364D] leading-snug">
-                      Усны сав &amp; Аяга
-                    </p>
-                    <p className="text-[11px] font-semibold text-[#1D7A4C] mt-0.5">Угаахад хуурахгүй</p>
-                  </div>
-                </div>
-                <div className="rounded-3xl overflow-hidden border-2 border-white shadow-md bg-white flex items-center gap-2.5 p-2.5">
-                  <img
-                    src="/images/guides/tanih-temdeg-iron-guide.jpg"
-                    alt="Хувцсанд индүүдэж наадаг таних тэмдэг"
-                    className="w-14 h-14 rounded-2xl object-cover shrink-0"
-                  />
-                  <div className="min-w-0">
-                    <p className="font-display font-extrabold text-xs text-[#27364D] leading-snug">
-                      Хувцасны индүүддэг
-                    </p>
-                    <p className="text-[11px] font-semibold text-[#3E8EC2] mt-0.5">10–15 сек дарж наана</p>
-                  </div>
-                </div>
-              </div>
+                </Link>
+              ))}
+              <Link
+                href="/tanih-temdeg"
+                className="px-2.5 h-10 sm:h-11 rounded-full bg-[#EAF6FE] text-[#1D5B85] font-display font-black text-xs inline-flex items-center shrink-0 hover:bg-[#D4ECFC] transition"
+              >
+                +67 дүрс
+              </Link>
             </div>
           </div>
-        </div>
-      </section>
 
-      {/* ============================================================
-          SECTION 2: AUTHENTIC 75 MONGOLIAN IDENTIFICATION SYMBOLS + 5 CATEGORIES
-         ============================================================ */}
-      <section id="symbols-60" className="max-w-7xl mx-auto px-4 sm:px-6 py-14 scroll-mt-24">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
-          <div>
-            <span className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-[#B57B00]">
-              <Sparkles className="w-3.5 h-3.5" /> Монгол цэцэрлэгийн бүрэн цуглуулга · 01–75
-            </span>
-            <h2 className="font-display font-black text-2xl sm:text-4xl text-[#27364D] mt-1">
-              75 төрлийн цэцэрлэгийн таних тэмдгийн дүрсүүд
-            </h2>
-            <p className="text-sm text-[#5A6B82] mt-1.5 max-w-2xl">
-              Монгол ахуй, байгаль амьтан, жимс хүнсний ногоо, тээврийн хэрэгсэл ба тоглоомын 75 дүрсээс сонгон үсэг/тоо,
-              өнгөний хослол болон хүүхдийн нэртэйгээр захиалаарай.
-            </p>
-          </div>
           <Link
-            href="/products/tsetserlegiin-tanih-temdeg"
-            className="wonder-btn-sun px-5 py-2.5 text-sm inline-flex items-center gap-1.5 self-start md:self-auto"
+            href="/tanih-temdeg"
+            className="wonder-btn-sun px-5 py-3 text-sm inline-flex items-center justify-center gap-2 shrink-0 w-full lg:w-auto"
           >
-            Бүгдийг харж захиалах <ArrowRight className="w-4 h-4" />
+            75 таних тэмдэг үзэх
+            <ArrowRight className="w-4 h-4" />
           </Link>
         </div>
-
-        <HomeSymbolShowcase designs={designs} />
       </section>
 
       {/* ============================================================
-          SECTION 3: PRODUCT PACKAGE OPTIONS AND PRICING
+          SECTION 3: COMPACT PRODUCTS & PRICING TABS (NO DOUBLE STACK)
          ============================================================ */}
-      <section className="py-14 bg-gradient-to-b from-[#F4FAFE] to-[#FAFAF7] border-y border-[#BFE3F8]/40">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 space-y-10">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-            <div>
-              <span className="text-xs font-extrabold uppercase tracking-wider text-[#5CA8D6]">
-                Бүтээгдэхүүн &amp; Үнийн бүтэц
+      <section className="py-7 sm:py-9 bg-gradient-to-b from-[#F4FAFE] to-[#FAFAF7] border-y border-[#BFE3F8]/40">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6">
+          <HomeCatalogSection featuredProducts={featuredProducts} pricingRows={pricingRows} />
+        </div>
+      </section>
+
+      {/* ============================================================
+          SECTION 4: COMPACT MATERIALS + CUSTOM CREATOR + B2B GRID
+         ============================================================ */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 py-7 sm:py-9 space-y-5">
+        {/* Waterproof & Iron-On Compact 2-Column Row */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div className="rounded-3xl bg-white border-2 border-[#BFE3F8] p-4 sm:p-5 shadow-sm flex flex-col sm:flex-row items-center gap-4">
+            <img
+              src="/images/guides/waterproof-bottle-wash.jpg"
+              alt="Усны сав дээрх усны хамгаалалттай стикер"
+              className="w-full sm:w-32 h-36 sm:h-32 rounded-2xl object-cover shrink-0"
+            />
+            <div className="space-y-2 min-w-0">
+              <span className="inline-flex items-center gap-1 text-[11px] font-extrabold text-[#1D5B85]">
+                <Droplets className="w-3.5 h-3.5 text-[#5CA8D6]" /> УСНЫ ХАМГААЛАЛТТАЙ
               </span>
-              <h2 className="font-display font-black text-2xl sm:text-4xl text-[#27364D] mt-1">
-                Багцын сонголтууд ба үнийн мэдээлэл
-              </h2>
-              <p className="text-sm text-[#5A6B82] mt-1 max-w-2xl">
-                Тогтмол үнэ баталгаажаагүй бүх бүтээгдэхүүн &ldquo;Үнийн санал авах&rdquo; төлөвтэй бөгөөд эзэмшигч
-                админ самбараас шинэчилснээр шууд харагдана.
+              <h3 className="font-display font-black text-lg text-[#27364D] leading-snug">
+                Усны сав, аяга, хоолны саванд
+              </h3>
+              <p className="text-xs text-[#5A6B82] leading-relaxed">
+                Өдөр бүр усаар угаахад хуурахгүй, өнгө алдахгүй бат бөх винил стикер.
+              </p>
+              <Link
+                href="/stickers/waterproof-labels"
+                className="inline-flex items-center gap-1 text-xs font-extrabold text-[#3E8EC2] hover:underline"
+              >
+                Дэлгэрэнгүй үзэх <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
+            </div>
+          </div>
+
+          <div className="rounded-3xl bg-white border-2 border-[#FFD76A] p-4 sm:p-5 shadow-sm flex flex-col sm:flex-row items-center gap-4">
+            <img
+              src="/images/guides/tanih-temdeg-iron-guide.jpg"
+              alt="Хувцсанд индүүдэж наадаг стикер"
+              className="w-full sm:w-32 h-36 sm:h-32 rounded-2xl object-cover shrink-0"
+            />
+            <div className="space-y-2 min-w-0">
+              <span className="inline-flex items-center gap-1 text-[11px] font-extrabold text-[#B57B00]">
+                <Flame className="w-3.5 h-3.5 text-[#E5A313]" /> ХУВЦАСНЫ ИНДҮҮДДЭГ
+              </span>
+              <h3 className="font-display font-black text-lg text-[#27364D] leading-snug">
+                10–15 сек индүүдээд бэлэн
+              </h3>
+              <p className="text-xs text-[#5A6B82] leading-relaxed">
+                Уурыг унтраасан энгийн индүүгээр хувцсанд дарж наана, андуурагдахаас сэргийлнэ.
+              </p>
+              <Link
+                href="/stickers/iron-on-labels"
+                className="inline-flex items-center gap-1 text-xs font-extrabold text-[#B57B00] hover:underline"
+              >
+                Дэлгэрэнгүй үзэх <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
+            </div>
+          </div>
+        </div>
+
+        {/* Custom Creator + B2B Side-by-Side Compact Banners */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          {/* Custom Creator */}
+          <div className="rounded-3xl bg-[#27364D] text-white p-5 sm:p-6 flex flex-col justify-between gap-4 shadow-md">
+            <div className="space-y-2">
+              <span className="inline-flex items-center gap-1.5 text-[11px] font-extrabold text-[#FFD76A] uppercase">
+                <Palette className="w-3.5 h-3.5" /> Өөрийн загвараар бүтээх
+              </span>
+              <h3 className="font-display font-black text-xl sm:text-2xl leading-snug">
+                Өөрийн зураг, нэр эсвэл логогоор стикер бүтээгээрэй
+              </h3>
+              <p className="text-xs text-[#CFE0F0] leading-relaxed">
+                Зургаа байршуулах эсвэл 75 дүрснээс сонгоод урьдчилсан харагдацаа шалгаж шууд илгээнэ.
               </p>
             </div>
-            <Link
-              href="/stickers"
-              className="inline-flex items-center gap-1.5 font-display font-extrabold text-sm text-[#3E8EC2] hover:underline"
-            >
-              Бүх бүтээгдэхүүн үзэх <ArrowRight className="w-4 h-4" />
-            </Link>
-          </div>
-
-          {/* Transparent 9-Line Package & Pricing Table */}
-          <div className="bg-white rounded-[2rem] border-2 border-[#BFE3F8] overflow-hidden shadow-sm">
-            <div className="overflow-x-auto">
-              <table className="w-full text-left border-collapse text-sm">
-                <thead>
-                  <tr className="bg-[#EAF6FE] text-[#1D4E72] font-display font-extrabold text-xs uppercase tracking-wider">
-                    <th className="py-3.5 px-5">Бүтээгдэхүүн / Багцын төрөл</th>
-                    <th className="py-3.5 px-5">Тайлбар</th>
-                    <th className="py-3.5 px-5">Үнэ / Төлөв</th>
-                    <th className="py-3.5 px-5 text-right">Үйлдэл</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-slate-100">
-                  {pricingRows.map((item) => {
-                    const fixed = isFixedPriceProduct(item);
-                    return (
-                      <tr key={item.id} className="hover:bg-[#FAFAF7] transition">
-                        <td className="py-3.5 px-5 font-display font-extrabold text-[#27364D]">
-                          <div className="flex items-center gap-2.5">
-                            {item.isFlagship && (
-                              <span className="px-2 py-0.5 rounded-full bg-[#FFD76A] text-[#27364D] text-[11px] font-black shrink-0">
-                                ГОЛ
-                              </span>
-                            )}
-                            <span>{item.name}</span>
-                          </div>
-                        </td>
-                        <td className="py-3.5 px-5 text-xs text-[#5A6B82] max-w-md">{item.subtitle}</td>
-                        <td className="py-3.5 px-5 whitespace-nowrap">
-                          {fixed ? (
-                            <span className="inline-flex items-center px-3 py-1 rounded-full bg-[#E5F7EE] text-[#155736] font-display font-black text-xs">
-                              {formatMnt(item.priceMnt)}
-                            </span>
-                          ) : (
-                            <span className="inline-flex items-center px-3 py-1 rounded-full bg-[#FFF7DA] text-[#8F5B00] font-display font-extrabold text-xs">
-                              Үнийн санал авах
-                            </span>
-                          )}
-                        </td>
-                        <td className="py-3.5 px-5 text-right whitespace-nowrap">
-                          <Link
-                            href={`/products/${item.slug}`}
-                            className="inline-flex items-center gap-1 text-xs font-extrabold text-[#3E8EC2] hover:underline"
-                          >
-                            {fixed ? 'Захиалах' : 'Үзэх / Санал авах'} <ArrowRight className="w-3.5 h-3.5" />
-                          </Link>
-                        </td>
-                      </tr>
-                    );
-                  })}
-                </tbody>
-              </table>
+            <div className="flex flex-wrap gap-2">
+              <Link
+                href="/create-sticker?mode=custom-photo"
+                className="wonder-btn-sun px-4 py-2.5 text-xs inline-flex items-center gap-1.5"
+              >
+                <Camera className="w-3.5 h-3.5" /> Зурагтай стикер
+              </Link>
+              <Link
+                href="/create-sticker?mode=designer"
+                className="wonder-btn-primary px-4 py-2.5 text-xs inline-flex items-center gap-1.5"
+              >
+                <Wand2 className="w-3.5 h-3.5" /> Нэртэй бүтээгч
+              </Link>
             </div>
           </div>
 
-          {/* Featured Product Cards */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {featuredProducts.map((p) => (
-              <ProductCard key={p.id} product={p} />
+          {/* B2B Corporate */}
+          <div className="rounded-3xl bg-[#EEF5FB] border-2 border-[#BFE3F8] p-5 sm:p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div className="space-y-2">
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#27364D] text-[#FFD76A] text-[11px] font-extrabold">
+                <Briefcase className="w-3 h-3" /> БАЙГУУЛЛАГАД (B2B)
+              </span>
+              <h3 className="font-display font-black text-xl text-[#27364D] leading-snug">
+                Байгууллагын лого стикер &amp; Савлагааны шошго
+              </h3>
+              <p className="text-xs text-[#4D6078] leading-relaxed">
+                Хас Банк, Viral Agency зэрэг байгууллагуудад A5 стикер хуудас болон бөөн лого хэвлэл хийсэн туршлагатай.
+              </p>
+              <div className="flex flex-wrap gap-2 pt-1">
+                <Link
+                  href="/products/baiguullagiin-logo-stiker-b2b#quote-form"
+                  className="wonder-btn-sun px-4 py-2 text-xs inline-flex items-center gap-1"
+                >
+                  Үнийн санал авах <ArrowRight className="w-3.5 h-3.5" />
+                </Link>
+                <Link
+                  href="/products/baiguullagiin-logo-stiker-b2b"
+                  className="wonder-btn-outline px-4 py-2 text-xs"
+                >
+                  Ажлууд үзэх
+                </Link>
+              </div>
+            </div>
+            <img
+              src="/images/products/b2b-xacbank-a5.jpg"
+              alt="Байгууллагын лого стикер гүйцэтгэл"
+              className="w-full sm:w-36 h-32 rounded-2xl object-cover border-2 border-white shadow shrink-0"
+            />
+          </div>
+        </div>
+      </section>
+
+      {/* ============================================================
+          SECTION 5: COMPACT REAL PHOTOS (SINGLE ROW) + 4-STEP STRIP
+         ============================================================ */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 py-5 space-y-6">
+        {/* Real Photos Horizontal Strip on Mobile / 6-Col Compact on Desktop */}
+        <div>
+          <div className="flex items-center justify-between gap-3 mb-3">
+            <h2 className="font-display font-black text-lg sm:text-2xl text-[#27364D]">
+              Бодит бүтээгдэхүүний зураг
+            </h2>
+            <a
+              href={contact.facebookUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 font-display font-extrabold text-xs text-[#3E8EC2] hover:underline shrink-0"
+            >
+              Facebook <ExternalLink className="w-3.5 h-3.5" />
+            </a>
+          </div>
+          <div className="flex lg:grid lg:grid-cols-6 gap-3 overflow-x-auto pb-2 lg:pb-0 snap-x">
+            {socialGallery.map((post) => (
+              <a
+                key={post.id}
+                href={post.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group relative w-36 sm:w-44 lg:w-auto aspect-square rounded-2xl overflow-hidden border-2 border-white shadow-sm bg-slate-100 shrink-0 snap-start"
+              >
+                <img
+                  src={post.image}
+                  alt={post.title}
+                  className="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#27364D]/80 via-transparent to-transparent flex flex-col justify-end p-2.5">
+                  <span className="text-[11px] font-bold text-[#FFD76A]">{post.tag}</span>
+                  <p className="text-[11px] font-bold text-white line-clamp-2 leading-snug">{post.title}</p>
+                </div>
+              </a>
+            ))}
+          </div>
+        </div>
+
+        {/* Compact 4-Step Ordering & Application Strip */}
+        <div className="rounded-3xl bg-white border border-slate-200 p-4 sm:p-5 shadow-sm">
+          <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <h2 className="font-display font-black text-base sm:text-lg text-[#27364D]">
+              Хэрхэн захиалж, хэрхэн наах вэ?
+            </h2>
+            <Link
+              href="/how-to-order"
+              className="text-xs font-extrabold text-[#3E8EC2] hover:underline inline-flex items-center gap-1"
+            >
+              Дэлгэрэнгүй заавар <ArrowRight className="w-3.5 h-3.5" />
+            </Link>
+          </div>
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+            {[
+              { step: '01', title: '75 дүрснээс сонго', desc: 'Таних тэмдэг & хүүхдийн нэрээ сонгоно', bg: '#E8F6FE' },
+              { step: '02', title: 'Захиалга илгээ', desc: 'Сагсанд нэмэх эсвэл санал авна', bg: '#FFF6D8' },
+              { step: '03', title: 'Усанд тэсвэртэй', desc: 'Хуурай сав, аяганд наагаад угаана', bg: '#E7F8EF' },
+              { step: '04', title: '15 сек индүүд', desc: 'Уургүй индүүгээр хувцсанд дарна', bg: '#EFEBFD' },
+            ].map((s) => (
+              <div key={s.step} className="rounded-2xl bg-[#FAFAF7] border border-slate-100 p-3 flex items-start gap-2.5">
+                <span
+                  style={{ backgroundColor: s.bg }}
+                  className="w-7 h-7 rounded-full font-display font-black text-xs text-[#27364D] flex items-center justify-center shrink-0"
+                >
+                  {s.step}
+                </span>
+                <div className="min-w-0">
+                  <p className="font-display font-extrabold text-xs sm:text-sm text-[#27364D] leading-snug">{s.title}</p>
+                  <p className="text-[11px] text-[#5A6B82] mt-0.5 leading-snug">{s.desc}</p>
+                </div>
+              </div>
             ))}
           </div>
         </div>
       </section>
 
       {/* ============================================================
-          SECTION 4: PERSONALIZED / PHOTO STICKER CREATOR
+          SECTION 6: COMPACT FAQ (TOP 4) + CONTACT STRIP
          ============================================================ */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 py-14">
-        <div className="rounded-[2.25rem] bg-[#27364D] text-white p-7 sm:p-10 lg:p-12 relative overflow-hidden shadow-xl">
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -right-20 -bottom-20 w-80 h-80 rounded-full bg-[#5CA8D6]/25 blur-3xl"
-          />
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
-            <div className="lg:col-span-7 space-y-5">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/10 border border-white/20 text-xs font-extrabold text-[#FFD76A]">
-                <Palette className="w-4 h-4" /> ӨӨРИЙН ЗАГВАРААР СТИКЕР БҮТЭЭХ
-              </div>
-              <h2 className="font-display font-black text-3xl sm:text-4xl leading-tight">
-                Өөрийн зураг, нэр эсвэл логогоор стикер бүтээгээд шууд хараарай
-              </h2>
-              <p className="text-sm sm:text-base text-[#CFE0F0] leading-relaxed">
-                Хүүхдийнхээ дуртай зураг, нэр бичвэр эсвэл байгууллагын логогоо оруулж хэлбэр, хэмжээ, өнгөө сонгон
-                урьдчилсан харагдацаа шалгаад үнийн санал эсвэл захиалгаа шууд илгээгээрэй.
-              </p>
-              <div className="flex flex-wrap gap-3 pt-1">
-                <Link
-                  href="/create-sticker?mode=custom-photo"
-                  className="wonder-btn-sun px-6 py-3.5 text-sm inline-flex items-center gap-2"
-                >
-                  <Camera className="w-4 h-4" /> Өөрийн зурагтай стикер
-                </Link>
-                <Link
-                  href="/create-sticker?mode=designer"
-                  className="wonder-btn-primary px-6 py-3.5 text-sm inline-flex items-center gap-2"
-                >
-                  <Wand2 className="w-4 h-4" /> Нэр, бичвэртэй стикер
-                </Link>
-                <Link
-                  href="/create-sticker?mode=custom-photo&preset=logo"
-                  className="inline-flex items-center gap-2 px-5 py-3.5 rounded-full bg-white/12 hover:bg-white/20 border border-white/25 font-display font-extrabold text-sm text-white transition"
-                >
-                  <Briefcase className="w-4 h-4 text-[#BFE8D0]" /> Лого &amp; Захиалгат загвар
-                </Link>
-              </div>
-            </div>
-
-            <div className="lg:col-span-5 grid grid-cols-2 gap-3.5">
-              <div className="rounded-3xl overflow-hidden border-2 border-white/20 bg-white/10 p-2">
-                <img
-                  src="/images/products/name-tractor-pair.jpg"
-                  alt="Хувийн нэртэй стикерийн жишээ — Трактор"
-                  className="w-full aspect-square object-cover rounded-2xl"
-                />
-              </div>
-              <div className="rounded-3xl overflow-hidden border-2 border-white/20 bg-white/10 p-2 mt-4">
-                <img
-                  src="/images/products/name-unicorn-enkhbolor.jpg"
-                  alt="Хувийн нэртэй стикерийн жишээ — Ганц эвэрт"
-                  className="w-full aspect-square object-cover rounded-2xl"
-                />
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ============================================================
-          SECTION 5: WATERPROOF AND IRON-ON STICKER OPTIONS
-         ============================================================ */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 py-12">
-        <div className="text-center max-w-2xl mx-auto mb-10">
-          <span className="text-xs font-extrabold uppercase tracking-wider text-[#5CA8D6]">
-            Материалын сонголт
-          </span>
-          <h2 className="font-display font-black text-2xl sm:text-4xl text-[#27364D] mt-1">
-            Усны хамгаалалттай &amp; Хувцасны индүүддэг стикер
-          </h2>
-        </div>
-
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          {/* Waterproof */}
-          <div className="rounded-[2rem] bg-white border-2 border-[#BFE3F8] overflow-hidden shadow-md flex flex-col">
-            <div className="grid grid-cols-2 gap-1 bg-[#E8F6FE]">
-              <img
-                src="/images/guides/waterproof-bottle-wash.jpg"
-                alt="Усны сав дээр угааж шалгасан туршилт"
-                className="w-full aspect-[4/3] object-cover"
-              />
-              <img
-                src="/images/products/lunchbox-waterproof-uyanga.jpg"
-                alt="Хоолны сав дээрх усны хамгаалалттай стикер"
-                className="w-full aspect-[4/3] object-cover"
-              />
-            </div>
-            <div className="p-6 sm:p-7 flex-1 flex flex-col space-y-3">
-              <span className="inline-flex items-center gap-1.5 text-xs font-extrabold text-[#1D5B85]">
-                <Droplets className="w-4 h-4 text-[#5CA8D6]" /> УСНЫ ХАМГААЛАЛТТАЙ ВИНИЛ
-              </span>
-              <h3 className="font-display font-black text-2xl text-[#27364D]">
-                Усны сав, аяга, хоолны сав болон хичээлийн хэрэгсэлд
-              </h3>
-              <p className="text-sm text-[#5A6B82] leading-relaxed">
-                Өдөр бүр усаар угаадаг аяга, усны сав, хоолны сав, харандаа, ном дэвтэрт зориулагдсан бат бөх винил
-                стикер. Усанд норж хуурахгүй, өнгө алдахгүй.
-              </p>
-              <div className="pt-2 mt-auto">
-                <Link
-                  href="/stickers/waterproof-labels"
-                  className="wonder-btn-primary px-5 py-2.5 text-sm inline-flex items-center gap-1.5"
-                >
-                  Усны хамгаалалттай стикер үзэх <ArrowRight className="w-4 h-4" />
-                </Link>
-              </div>
-            </div>
-          </div>
-
-          {/* Iron-on */}
-          <div className="rounded-[2rem] bg-white border-2 border-[#FFD76A] overflow-hidden shadow-md flex flex-col">
-            <div className="grid grid-cols-2 gap-1 bg-[#FFF8DF]">
-              <img
-                src="/images/guides/tanih-temdeg-iron-guide.jpg"
-                alt="Хувцсанд индүүдэж наах заавар"
-                className="w-full aspect-[4/3] object-cover"
-              />
-              <img
-                src="/images/products/tanih-temdeg-waterbottle.jpg"
-                alt="Индүүдэж наадаг таних тэмдэг багц"
-                className="w-full aspect-[4/3] object-cover"
-              />
-            </div>
-            <div className="p-6 sm:p-7 flex-1 flex flex-col space-y-3">
-              <span className="inline-flex items-center gap-1.5 text-xs font-extrabold text-[#B57B00]">
-                <Flame className="w-4 h-4 text-[#E5A313]" /> ИНДҮҮДЭЖ НААДАГ ХУВЦАСНЫ СТИКЕР
-              </span>
-              <h3 className="font-display font-black text-2xl text-[#27364D]">
-                Цэцэрлэг, сургуулийн хувцсанд 10–15 секунд индүүдээд бэлэн
-              </h3>
-              <p className="text-sm text-[#5A6B82] leading-relaxed">
-                Гэрийн энгийн индүүний уурыг унтраан 10–15 секунд дарж хувцасны дотор болон гадна талд наана.
-                Хүүхдийн хувцас андуурагдахаас найдвартай сэргийлнэ.
-              </p>
-              <div className="pt-2 mt-auto">
-                <Link
-                  href="/stickers/iron-on-labels"
-                  className="wonder-btn-sun px-5 py-2.5 text-sm inline-flex items-center gap-1.5"
-                >
-                  Хувцасны индүүддэг стикер үзэх <ArrowRight className="w-4 h-4" />
-                </Link>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ============================================================
-          SECTION 6: BUSINESS AND CORPORATE STICKER SERVICES (SECONDARY)
-         ============================================================ */}
-      <section className="py-14 bg-[#F2F6FA] border-y border-slate-200/80">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-            <div className="lg:col-span-6 space-y-5">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#27364D] text-[#FFD76A] text-xs font-extrabold">
-                <Briefcase className="w-3.5 h-3.5" /> БАЙГУУЛЛАГАД (B2B)
-              </span>
-              <h2 className="font-display font-black text-2xl sm:text-4xl text-[#27364D]">
-                Байгууллагын лого стикер &amp; Захиалгат хэвлэл
-              </h2>
-              <p className="text-sm sm:text-base text-[#4D6078] leading-relaxed">
-                Хас Банк, Viral Agency / Save the Children зэрэг байгууллагуудад A5 стикер хуудас болон бөөнөөр
-                зүсэлттэй лого стикер амжилттай хийж гүйцэтгэсэн бодит туршлагатай.
-              </p>
-
-              <div className="space-y-2.5">
-                {[
-                  { title: 'Байгууллагын лого стикер', desc: 'Хүрээ дагуу зүсэлттэй усны хамгаалалттай винил стикер', icon: Briefcase },
-                  { title: 'Барааны болон савлагааны шошго', desc: 'Хайрцаг, уут, сав баглаа боодлын брэндийн шошго', icon: Layers },
-                  { title: 'Захиалгат хэвлэл, стикер', desc: 'A5 kiss-cut хуудас болон кампанит ажлын бөөн хэвлэл', icon: Sparkles },
-                ].map((srv) => {
-                  const Icon = srv.icon;
-                  return (
-                    <div key={srv.title} className="flex items-start gap-3 bg-white rounded-2xl p-3.5 border border-slate-200/80">
-                      <div className="w-9 h-9 rounded-xl bg-[#EAF6FE] text-[#1D5B85] flex items-center justify-center shrink-0">
-                        <Icon className="w-4 h-4" />
-                      </div>
-                      <div>
-                        <p className="font-display font-extrabold text-sm text-[#27364D]">{srv.title}</p>
-                        <p className="text-xs text-[#5A6B82]">{srv.desc}</p>
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-
-              <div className="pt-1 flex flex-wrap gap-3">
-                <Link
-                  href="/products/baiguullagiin-logo-stiker-b2b#quote-form"
-                  className="wonder-btn-sun px-6 py-3 text-sm inline-flex items-center gap-2"
-                >
-                  Үнийн санал авах <ArrowRight className="w-4 h-4" />
-                </Link>
-                <Link
-                  href="/products/baiguullagiin-logo-stiker-b2b"
-                  className="wonder-btn-outline px-5 py-3 text-sm"
-                >
-                  Гүйцэтгэсэн ажлууд үзэх
-                </Link>
-              </div>
-            </div>
-
-            <div className="lg:col-span-6 grid grid-cols-2 gap-3.5">
-              <div className="col-span-2 rounded-3xl overflow-hidden border-4 border-white shadow-lg bg-white">
-                <img
-                  src="/images/products/b2b-xacbank-a5.jpg"
-                  alt="Хас Банк — A5 байгууллагын стикер хуудас гүйцэтгэл"
-                  className="w-full aspect-[16/10] object-cover"
-                />
-              </div>
-              <div className="rounded-3xl overflow-hidden border-4 border-white shadow-md bg-white">
-                <img
-                  src="/images/products/b2b-viral-agency-a5.jpg"
-                  alt="Viral Agency / Save the Children — A5 стикер гүйцэтгэл"
-                  className="w-full aspect-[4/3] object-cover"
-                />
-              </div>
-              <div className="rounded-3xl overflow-hidden border-4 border-white shadow-md bg-white">
-                <img
-                  src="/images/products/b2b-xacbank-700.jpg"
-                  alt="Хас Банк — 700 ширхэг лого стикер гүйцэтгэл"
-                  className="w-full aspect-[4/3] object-cover"
-                />
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ============================================================
-          SECTION 7: REAL PRODUCT PHOTOS & VERIFIED CUSTOMER EXAMPLES
-         ============================================================ */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 py-14">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
-          <div>
-            <span className="text-xs font-extrabold uppercase tracking-wider text-[#5CA8D6]">
-              @stickerhousemongolia · Бодит гүйцэтгэл
-            </span>
-            <h2 className="font-display font-black text-2xl sm:text-4xl text-[#27364D] mt-1">
-              Бодит бүтээгдэхүүний зураг &amp; Жишээнүүд
-            </h2>
-          </div>
-          <a
-            href={contact.facebookUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 font-display font-extrabold text-sm text-[#3E8EC2] hover:underline"
-          >
-            Албан ёсны Facebook хуудас <ExternalLink className="w-4 h-4" />
-          </a>
-        </div>
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
-          {socialGallery.map((post) => (
-            <a
-              key={post.id}
-              href={post.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group relative aspect-square rounded-3xl overflow-hidden border-2 border-white shadow-md bg-slate-100"
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 py-5 space-y-5">
+        <div className="max-w-4xl mx-auto">
+          <div className="flex items-center justify-between gap-2 mb-3">
+            <h2 className="font-display font-black text-lg sm:text-2xl text-[#27364D]">Түгээмэл асуултууд</h2>
+            <Link
+              href="/how-to-order"
+              className="text-xs font-extrabold text-[#3E8EC2] hover:underline inline-flex items-center gap-1"
             >
-              <img
-                src={post.image}
-                alt={post.title}
-                className="w-full h-full object-cover group-hover:scale-105 transition duration-500"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#27364D]/80 via-transparent to-transparent flex flex-col justify-end p-3">
-                <span className="text-[11px] font-bold text-[#FFD76A]">{post.tag}</span>
-                <p className="text-xs font-bold text-white line-clamp-2 leading-snug">{post.title}</p>
-              </div>
-            </a>
-          ))}
+              Бүх заавар <ArrowRight className="w-3.5 h-3.5" />
+            </Link>
+          </div>
+          <FaqAccordion items={faqItems.slice(0, 4)} />
         </div>
-      </section>
 
-      {/* ============================================================
-          SECTION 8: ORDERING AND APPLICATION INSTRUCTIONS
-         ============================================================ */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 py-12">
-        <div className="text-center max-w-2xl mx-auto mb-10">
-          <span className="text-xs font-extrabold uppercase tracking-wider text-[#5CA8D6]">Хялбар заавар</span>
-          <h2 className="font-display font-black text-2xl sm:text-4xl text-[#27364D] mt-1">
-            Хэрхэн захиалж, хэрхэн наах вэ?
-          </h2>
-        </div>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          {[
-            {
-              step: '01',
-              title: '60 дүрснээс сонго',
-              desc: 'Цэцэрлэгийн таних тэмдэг эсвэл нэрийн стикерээ сонгоод хүүхдийн нэрээ бичнэ.',
-              img: '/images/products/tanih-temdeg-60-collection.jpg',
-              bg: '#E8F6FE',
-            },
-            {
-              step: '02',
-              title: 'Захиалга эсвэл санал илгээ',
-              desc: 'Сагсанд нэмэх эсвэл үнийн санал авах хүсэлтээ 1 минутад илгээнэ.',
-              img: '/images/products/bagts-jijig-15000.jpg',
-              bg: '#FFF6D8',
-            },
-            {
-              step: '03',
-              title: 'Усанд тэсвэртэй наалт',
-              desc: 'Усны сав, аяга, хоолны саванд хуурай цэвэр гадаргуу дээр наагаад угааж хэрэглэнэ.',
-              img: '/images/guides/waterproof-bottle-wash.jpg',
-              bg: '#E7F8EF',
-            },
-            {
-              step: '04',
-              title: '15 сек индүүдээд бэлэн',
-              desc: 'Хувцасны стикерийг уургүй индүүгээр 10–15 секунд дарж наагаад хөргөж хуулна.',
-              img: '/images/guides/tanih-temdeg-iron-guide.jpg',
-              bg: '#EFEBFD',
-            },
-          ].map((s) => (
-            <div key={s.step} className="wonder-card overflow-hidden flex flex-col">
-              <div className="aspect-[16/10] overflow-hidden relative">
-                <img src={s.img} alt={s.title} className="w-full h-full object-cover" />
-                <span
-                  style={{ backgroundColor: s.bg }}
-                  className="absolute top-3 left-3 px-3 py-1 rounded-full font-display font-black text-xs text-[#27364D] shadow-sm"
-                >
-                  Алхам {s.step}
-                </span>
-              </div>
-              <div className="p-5">
-                <h3 className="font-display font-extrabold text-base text-[#27364D]">{s.title}</h3>
-                <p className="text-xs text-[#5A6B82] mt-1.5 leading-relaxed">{s.desc}</p>
-              </div>
-            </div>
-          ))}
-        </div>
-        <div className="text-center mt-8">
-          <Link href="/how-to-order" className="wonder-btn-outline px-6 py-3 text-sm inline-flex items-center gap-2">
-            Дэлгэрэнгүй заавар унших <ArrowRight className="w-4 h-4" />
-          </Link>
-        </div>
-      </section>
-
-      {/* ============================================================
-          SECTION 9: FREQUENTLY ASKED QUESTIONS
-         ============================================================ */}
-      <section className="max-w-4xl mx-auto px-4 sm:px-6 py-12">
-        <div className="text-center mb-8">
-          <span className="text-xs font-extrabold uppercase tracking-wider text-[#5CA8D6]">Түгээмэл асуултууд</span>
-          <h2 className="font-display font-black text-2xl sm:text-4xl text-[#27364D] mt-1">
-            Эцэг эхчүүд болон байгууллагуудын асуултууд
-          </h2>
-        </div>
-        <FaqAccordion items={faqItems} />
-      </section>
-
-      {/* ============================================================
-          SECTION 10: CONTACT STRIP (LEADING INTO COMPLETE FOOTER)
-         ============================================================ */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 pt-8 pb-4">
-        <div className="rounded-[2.25rem] bg-gradient-to-r from-[#E8F6FE] via-white to-[#FFF7DA] border-2 border-[#BFE3F8] p-7 sm:p-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6 shadow-md">
-          <div className="space-y-2 max-w-2xl">
-            <span className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase text-[#3E8EC2]">
-              <ShieldCheck className="w-4 h-4" /> Sticker House Mongolia · Холбоо барих
+        {/* Contact Strip */}
+        <div className="rounded-3xl bg-gradient-to-r from-[#E8F6FE] via-white to-[#FFF7DA] border-2 border-[#BFE3F8] p-5 sm:p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4 shadow-sm">
+          <div className="space-y-1.5">
+            <span className="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase text-[#3E8EC2]">
+              <ShieldCheck className="w-3.5 h-3.5" /> Sticker House Mongolia · Холбоо барих
             </span>
-            <h2 className="font-display font-black text-2xl sm:text-3xl text-[#27364D]">
+            <h2 className="font-display font-black text-lg sm:text-2xl text-[#27364D]">
               Захиалга болон үнийн саналын талаар асуух зүйл байна уу?
             </h2>
-            <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm font-bold text-[#4D6078] pt-1">
-              <span className="inline-flex items-center gap-1.5 text-[#27364D]">
-                <Phone className="w-4 h-4 text-[#E5A313]" /> {contact.stickerPhone}
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs sm:text-sm font-bold text-[#4D6078]">
+              <span className="inline-flex items-center gap-1 text-[#27364D]">
+                <Phone className="w-3.5 h-3.5 text-[#E5A313]" /> {contact.stickerPhone}
               </span>
               <a
                 href={`mailto:${contact.email}`}
-                className="inline-flex items-center gap-1.5 hover:text-[#3E8EC2] transition"
+                className="inline-flex items-center gap-1 hover:text-[#3E8EC2] transition"
               >
-                <Mail className="w-4 h-4 text-[#5CA8D6]" /> {contact.email}
+                <Mail className="w-3.5 h-3.5 text-[#5CA8D6]" /> {contact.email}
               </a>
               <a
                 href={contact.facebookUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 hover:text-[#3E8EC2] transition"
+                className="inline-flex items-center gap-1 hover:text-[#3E8EC2] transition"
               >
-                <Facebook className="w-4 h-4 text-[#3E8EC2]" /> Facebook
+                <Facebook className="w-3.5 h-3.5 text-[#3E8EC2]" /> Facebook
               </a>
               <a
                 href={contact.instagramUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 hover:text-[#D45E53] transition"
+                className="inline-flex items-center gap-1 hover:text-[#D45E53] transition"
               >
-                <Instagram className="w-4 h-4 text-[#D45E53]" /> Instagram
+                <Instagram className="w-3.5 h-3.5 text-[#D45E53]" /> Instagram
               </a>
             </div>
           </div>
 
-          <div className="flex flex-wrap gap-3 shrink-0">
+          <div className="flex flex-wrap gap-2.5 shrink-0">
             <Link
               href="/products/tsetserlegiin-tanih-temdeg"
-              className="wonder-btn-sun px-6 py-3.5 text-sm inline-flex items-center gap-2"
+              className="wonder-btn-sun px-5 py-2.5 text-xs sm:text-sm inline-flex items-center gap-1.5"
             >
-              <CheckCircle2 className="w-4 h-4" /> Таних тэмдэг захиалах
+              <CheckCircle2 className="w-4 h-4" /> Захиалах
             </Link>
-            <Link href="/contact" className="wonder-btn-primary px-6 py-3.5 text-sm inline-flex items-center gap-2">
+            <Link href="/contact" className="wonder-btn-primary px-5 py-2.5 text-xs sm:text-sm inline-flex items-center gap-1.5">
               Холбоо барих <ArrowRight className="w-4 h-4" />
             </Link>
           </div>

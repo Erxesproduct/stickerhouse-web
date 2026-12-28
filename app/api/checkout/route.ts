@@ -121,7 +121,7 @@ export async function POST(req: NextRequest) {
       productId: String(r.product_id),
       slug: String(r.slug),
       name: String(r.name),
-      image: images[0] ?? '/images/brand-logo.jpg',
+      image: images[0] ?? '/images/brand-logo.svg',
       department: String(r.department),
       quantity,
       unitPriceMnt,
