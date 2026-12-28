@@ -115,12 +115,59 @@ export const STICKER_CATEGORIES = [
 ] as const;
 
 export const SYMBOL_THEME_FILTERS = [
-  { slug: 'all', label: 'Бүх 60 дүрс' },
-  { slug: 'animals', label: 'Амьтад (16)' },
-  { slug: 'fruits-nature', label: 'Жимс & Байгаль (14)' },
-  { slug: 'vehicles', label: 'Тээврийн хэрэгсэл (10)' },
-  { slug: 'space-fantasy', label: 'Сансар & Үлгэр (10)' },
-  { slug: 'toys-sports', label: 'Тоглоом & Спорт (10)' },
+  { slug: 'all', label: 'Бүх 75 дүрс' },
+  { slug: 'mongolian-heritage', label: '1. Монгол ахуй, үндэсний (16)' },
+  { slug: 'nature-animals', label: '2. Байгаль, амьтны ертөнц (25)' },
+  { slug: 'fruits-veggies', label: '3. Жимс, хүнсний ногоо (15)' },
+  { slug: 'vehicles-toys', label: '4. Тээврийн хэрэгсэл ба тоглоом (19)' },
+] as const;
+
+export const SYMBOL_CATEGORY_GROUPS = [
+  {
+    theme: 'mongolian-heritage',
+    title: '1. Монгол ахуй, үндэсний онцлогтой тэмдэгтүүд',
+    subgroups: [
+      { label: 'Таван хошуу малын төл', from: 1, to: 5 },
+      { label: 'Үндэсний хэрэглэл', from: 6, to: 11 },
+      { label: 'Монгол хувцас, гоёл', from: 12, to: 14 },
+      { label: 'Уламжлалт хүнс', from: 15, to: 16 },
+    ],
+  },
+  {
+    theme: 'nature-animals',
+    title: '2. Байгаль, амьтны ертөнц',
+    subgroups: [
+      { label: 'Зэрлэг амьтад', from: 17, to: 24 },
+      { label: 'Шувуу, шавж', from: 25, to: 31 },
+      { label: 'Ургамал, байгалийн үзэгдэл', from: 32, to: 41 },
+    ],
+  },
+  {
+    theme: 'fruits-veggies',
+    title: '3. Жимс, хүнсний ногоо',
+    subgroups: [
+      { label: 'Жимс', from: 42, to: 50 },
+      { label: 'Хүнсний ногоо', from: 51, to: 56 },
+    ],
+  },
+  {
+    theme: 'vehicles-toys',
+    title: '4. Тээврийн хэрэгсэл ба тоглоом',
+    subgroups: [
+      { label: 'Тээврийн хэрэгсэл', from: 57, to: 65 },
+      { label: 'Тоглоом, эд зүйлс', from: 66, to: 75 },
+    ],
+  },
+] as const;
+
+export const SYMBOL_COLOR_COMBOS = [
+  { id: 'default', label: 'Анхдагч өнгө', hex: '#FFD76A', bg: '#FFFBEB', text: '#27364D' },
+  { id: 'blue', label: 'Цэнхэр', hex: '#2563EB', bg: '#EFF6FF', text: '#1D4ED8' },
+  { id: 'red', label: 'Улаан', hex: '#DC2626', bg: '#FEF2F2', text: '#B91C1C' },
+  { id: 'yellow', label: 'Шар', hex: '#EAB308', bg: '#FEFCE8', text: '#A16207' },
+  { id: 'green', label: 'Ногоон', hex: '#16A34A', bg: '#F0FDF4', text: '#15803D' },
+  { id: 'purple', label: 'Нил ягаан', hex: '#7C3AED', bg: '#F5F3FF', text: '#6D28D9' },
+  { id: 'orange', label: 'Улбар шар', hex: '#EA580C', bg: '#FFF7ED', text: '#C2410C' },
 ] as const;
 
 export const STICKER_THEMES = [

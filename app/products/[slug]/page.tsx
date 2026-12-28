@@ -10,7 +10,7 @@ export default async function ProductDetailPage({
   searchParams,
 }: {
   params: Promise<{ slug: string }>;
-  searchParams: Promise<{ symbol?: string }>;
+  searchParams: Promise<{ symbol?: string; name?: string; code?: string }>;
 }) {
   const { slug } = await params;
   const sp = await searchParams;
@@ -29,6 +29,8 @@ export default async function ProductDetailPage({
       related={related}
       designs={designs}
       initialSymbolId={sp.symbol || designs[0]?.id || 'sym-01'}
+      initialChildName={sp.name || ''}
+      initialCode={sp.code || ''}
     />
   );
 }

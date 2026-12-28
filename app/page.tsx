@@ -122,7 +122,7 @@ export default function HomePage() {
               <h1 className="font-display font-black text-4xl sm:text-5xl lg:text-[52px] leading-[1.08] tracking-tight text-[#27364D]">
                 {hero.headline}
                 <span className="block text-[#3E8EC2] text-2xl sm:text-3xl mt-2.5 font-extrabold">
-                  60 өнгөлөг дүрс · Усны хамгаалалттай &amp; Хувцасны индүүддэг
+                  75 монгол дүрс · Усны хамгаалалттай, Индүүддэг &amp; Оёдог
                 </span>
               </h1>
 
@@ -156,8 +156,8 @@ export default function HomePage() {
               {/* Verified Flagship Highlights (No unverified discounts) */}
               <div className="grid grid-cols-3 gap-3 pt-2 max-w-lg">
                 <div className="rounded-2xl bg-white/95 border border-[#FFD76A] p-3 text-center shadow-sm">
-                  <p className="font-display font-black text-xl text-[#B57B00]">60</p>
-                  <p className="text-[11px] font-bold text-[#5A6B82] mt-0.5">Таних тэмдгийн дүрс</p>
+                  <p className="font-display font-black text-xl text-[#B57B00]">75</p>
+                  <p className="text-[11px] font-bold text-[#5A6B82] mt-0.5">Монгол таних тэмдэг</p>
                 </div>
                 <div className="rounded-2xl bg-white/95 border border-[#BFE3F8] p-3 text-center shadow-sm">
                   <p className="font-display font-black text-xl text-[#1D5B85]">Усны</p>
@@ -165,61 +165,76 @@ export default function HomePage() {
                 </div>
                 <div className="rounded-2xl bg-white/95 border border-[#BFE8D0] p-3 text-center shadow-sm">
                   <p className="font-display font-black text-xl text-[#1D7A4C]">15 сек</p>
-                  <p className="text-[11px] font-bold text-[#5A6B82] mt-0.5">Хувцсанд индүүднэ</p>
+                  <p className="text-[11px] font-bold text-[#5A6B82] mt-0.5">Индүүддэг &amp; Оёдог</p>
                 </div>
               </div>
             </div>
 
-            {/* Right Visual Stage: Hero Symbols Sheet & Product Photos */}
+            {/* Right Visual Stage: Bright User-Selected Sticker Showcase + Mongolian Symbols */}
             <div className="lg:col-span-6 space-y-3.5">
-              <div className="rounded-[2.25rem] overflow-hidden border-4 border-white shadow-2xl bg-white">
-                <div className="bg-white p-2 sm:p-3">
-                  <img
-                    src="/images/hero-tanih-temdeg-sheet.png"
-                    alt="Sticker House Mongolia — Цэцэрлэгийн хүүхдийн таних тэмдгийн дүрсүүд (1–70)"
-                    className="w-full h-auto object-contain rounded-2xl"
-                  />
-                </div>
-                <div className="border-t border-slate-100 bg-gradient-to-r from-[#FFFDF4] to-[#F4FAFE] px-4 py-3.5 flex items-center justify-between gap-3">
-                  <div>
+              <div className="relative rounded-[2.25rem] overflow-hidden border-4 border-white shadow-2xl bg-white">
+                <img
+                  src="/images/hero-kids-stickers.jpg"
+                  alt="Sticker House Mongolia — Хүүхдийн өнгөлөг стикер болон цэцэрлэгийн таних тэмдэг"
+                  className="w-full aspect-[4/3] object-cover"
+                />
+                <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#27364D]/85 via-[#27364D]/35 to-transparent" />
+                <div className="absolute bottom-4 inset-x-4 flex items-center justify-between gap-3">
+                  <div className="text-white">
                     <span className="inline-block px-2.5 py-0.5 rounded-full bg-[#FFD76A] text-[#27364D] text-[11px] font-black">
-                      ЦЭЦЭРЛЭГИЙН ТАНИХ ТЭМДЭГ
+                      STICKER HOUSE MONGOLIA
                     </span>
-                    <p className="font-display font-black text-sm sm:text-base text-[#27364D] mt-1 leading-snug">
-                      Хүүхдийнхээ дуртай дүрсээ дугаараар нь сонгоод захиалаарай
+                    <p className="font-display font-black text-base sm:text-lg mt-1 leading-snug">
+                      Цэцэрлэгийн хүүхдийн 75 төрлийн таних тэмдэг
                     </p>
                   </div>
                   <Link
                     href="/products/tsetserlegiin-tanih-temdeg"
-                    className="hidden sm:inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-[#FFD76A] text-[#27364D] font-display font-black text-xs shadow-sm hover:scale-105 transition shrink-0"
+                    className="hidden sm:inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-[#FFD76A] text-[#27364D] font-display font-black text-xs shadow-lg hover:scale-105 transition shrink-0"
                   >
                     Захиалах <ArrowRight className="w-3.5 h-3.5" />
                   </Link>
                 </div>
               </div>
 
-              <div className="grid grid-cols-2 gap-3.5">
-                <div className="rounded-3xl overflow-hidden border-2 border-white shadow-md bg-white flex items-center gap-3 p-2.5">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <a
+                  href="#symbols-60"
+                  className="rounded-3xl overflow-hidden border-2 border-white shadow-md bg-white flex items-center gap-2.5 p-2.5 hover:border-[#FFD76A] transition"
+                >
+                  <img
+                    src="/images/hero-tanih-temdeg-sheet.jpg"
+                    alt="Монгол цэцэрлэгийн таних тэмдгийн дүрсүүд"
+                    className="w-14 h-14 rounded-2xl object-cover shrink-0 border border-slate-100"
+                  />
+                  <div className="min-w-0">
+                    <p className="font-display font-extrabold text-xs text-[#27364D] leading-snug">
+                      75 монгол дүрс
+                    </p>
+                    <p className="text-[11px] font-semibold text-[#B57B00] mt-0.5">5 ангиллаар үзэх</p>
+                  </div>
+                </a>
+                <div className="rounded-3xl overflow-hidden border-2 border-white shadow-md bg-white flex items-center gap-2.5 p-2.5">
                   <img
                     src="/images/products/tanih-temdeg-waterbottle.jpg"
                     alt="Усны сав дээрх таних тэмдэг"
-                    className="w-16 h-16 rounded-2xl object-cover shrink-0"
+                    className="w-14 h-14 rounded-2xl object-cover shrink-0"
                   />
                   <div className="min-w-0">
-                    <p className="font-display font-extrabold text-xs sm:text-sm text-[#27364D] leading-snug">
+                    <p className="font-display font-extrabold text-xs text-[#27364D] leading-snug">
                       Усны сав &amp; Аяга
                     </p>
                     <p className="text-[11px] font-semibold text-[#1D7A4C] mt-0.5">Угаахад хуурахгүй</p>
                   </div>
                 </div>
-                <div className="rounded-3xl overflow-hidden border-2 border-white shadow-md bg-white flex items-center gap-3 p-2.5">
+                <div className="rounded-3xl overflow-hidden border-2 border-white shadow-md bg-white flex items-center gap-2.5 p-2.5">
                   <img
                     src="/images/guides/tanih-temdeg-iron-guide.jpg"
                     alt="Хувцсанд индүүдэж наадаг таних тэмдэг"
-                    className="w-16 h-16 rounded-2xl object-cover shrink-0"
+                    className="w-14 h-14 rounded-2xl object-cover shrink-0"
                   />
                   <div className="min-w-0">
-                    <p className="font-display font-extrabold text-xs sm:text-sm text-[#27364D] leading-snug">
+                    <p className="font-display font-extrabold text-xs text-[#27364D] leading-snug">
                       Хувцасны индүүддэг
                     </p>
                     <p className="text-[11px] font-semibold text-[#3E8EC2] mt-0.5">10–15 сек дарж наана</p>
@@ -232,19 +247,20 @@ export default function HomePage() {
       </section>
 
       {/* ============================================================
-          SECTION 2: THE 60-SYMBOL IDENTIFICATION STICKER COLLECTION
+          SECTION 2: AUTHENTIC 75 MONGOLIAN IDENTIFICATION SYMBOLS + 5 CATEGORIES
          ============================================================ */}
       <section id="symbols-60" className="max-w-7xl mx-auto px-4 sm:px-6 py-14 scroll-mt-24">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
           <div>
             <span className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-[#B57B00]">
-              <Sparkles className="w-3.5 h-3.5" /> Бүрэн цуглуулга · 01–60
+              <Sparkles className="w-3.5 h-3.5" /> Монгол цэцэрлэгийн бүрэн цуглуулга · 01–75
             </span>
             <h2 className="font-display font-black text-2xl sm:text-4xl text-[#27364D] mt-1">
-              60 төрлийн цэцэрлэгийн таних тэмдгийн дүрсүүд
+              75 төрлийн цэцэрлэгийн таних тэмдгийн дүрсүүд
             </h2>
             <p className="text-sm text-[#5A6B82] mt-1.5 max-w-2xl">
-              Хүүхдийнхээ дуртай дүрсийг ангиллаар шүүн сонгоод, нэр болон ангийн мэдээлэлтэй шууд захиалга өгөөрэй.
+              Монгол ахуй, байгаль амьтан, жимс хүнсний ногоо, тээврийн хэрэгсэл ба тоглоомын 75 дүрсээс сонгон үсэг/тоо,
+              өнгөний хослол болон хүүхдийн нэртэйгээр захиалаарай.
             </p>
           </div>
           <Link

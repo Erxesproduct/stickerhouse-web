@@ -29,6 +29,8 @@ interface ProductDetailClientProps {
   related: ProductRecord[];
   designs: StickerDesignRecord[];
   initialSymbolId?: string;
+  initialChildName?: string;
+  initialCode?: string;
 }
 
 export function ProductDetailClient({
@@ -36,13 +38,15 @@ export function ProductDetailClient({
   related,
   designs,
   initialSymbolId = 'sym-01',
+  initialChildName = '',
+  initialCode = '',
 }: ProductDetailClientProps) {
   const { addToCart, toggleWishlist, wishlistIds, showToast } = useStore();
   const [activeImage, setActiveImage] = useState(0);
   const [selectedPkgId, setSelectedPkgId] = useState(product.packageSizes[0]?.id ?? '');
   const [selectedColor, setSelectedColor] = useState(product.colors[0] ?? '');
-  const [childName, setChildName] = useState('');
-  const [classOrGroup, setClassOrGroup] = useState('');
+  const [childName, setChildName] = useState(initialChildName);
+  const [classOrGroup, setClassOrGroup] = useState(initialCode ? `Дугаар/Үсэг: ${initialCode}` : '');
   const [symbolPreference, setSymbolPreference] = useState('');
   const [quantity, setQuantity] = useState(1);
   const [adding, setAdding] = useState(false);
@@ -637,19 +641,20 @@ export function ProductDetailClient({
         </div>
       </div>
 
-      {/* FULL 60-SYMBOL INTERACTIVE PICKER ON FLAGSHIP PRODUCT PAGE */}
+      {/* FULL 75-SYMBOL INTERACTIVE PICKER ON FLAGSHIP PRODUCT PAGE */}
       {isKindergartenFlagship && (
         <section className="rounded-[2.25rem] bg-white border-2 border-[#BFE3F8] p-6 sm:p-8 shadow-sm space-y-6">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
             <div>
               <span className="text-xs font-extrabold uppercase tracking-wider text-[#B57B00]">
-                Бүрэн 60 дүрсний сонголт
+                Бүрэн 75 монгол дүрсний сонголт
               </span>
               <h2 className="font-display font-black text-2xl sm:text-3xl text-[#27364D] mt-1">
-                60 таних тэмдгээс хүүхдийнхээ дүрсийг сонгоорой
+                75 таних тэмдгээс хүүхдийнхээ дүрсийг сонгоорой
               </h2>
               <p className="text-xs sm:text-sm text-[#5A6B82] mt-1">
-                Аль нэг дүрс дээр дарахад дээрх урьдчилсан харагдац болон захиалгын мэдээлэлд шууд орно.
+                Монгол ахуй, байгаль амьтан, жимс ногоо, тээвэр ба тоглоомын дүрс дээр дарахад урьдчилсан харагдац ба
+                захиалгад шууд орно.
               </p>
             </div>
 
@@ -659,7 +664,7 @@ export function ProductDetailClient({
                 type="text"
                 value={symbolSearch}
                 onChange={(e) => setSymbolSearch(e.target.value)}
-                placeholder="Дүрс эсвэл дугаар (01–60)..."
+                placeholder="Дүрс эсвэл дугаар (01–75)..."
                 className="w-full pl-9 pr-3.5 py-2.5 rounded-full bg-[#FAFAF7] border border-slate-200 text-xs font-semibold"
               />
             </div>
@@ -694,7 +699,7 @@ export function ProductDetailClient({
                   key={sym.id}
                   type="button"
                   onClick={() => setSelectedSymbolId(sym.id)}
-                  className={`rounded-2xl p-2 text-center border-2 transition cursor-pointer flex flex-col items-center ${
+                  className={`rounded-2xl p-2 text-center border-2 transition cursor-pointer flex flex-col items-center justify-start ${
                     active
                       ? 'bg-[#FFF8DF] border-[#E5A313] shadow-md scale-[1.03]'
                       : 'bg-[#FAFAF7] border-slate-200/80 hover:border-[#5CA8D6] hover:bg-white'
@@ -704,9 +709,9 @@ export function ProductDetailClient({
                     src={sym.imageUrl || `/images/symbols/${sym.id}.svg`}
                     alt={`${sym.name} (#${numStr})`}
                     loading="lazy"
-                    className="w-16 h-16 object-contain"
+                    className="w-16 h-16 object-contain shrink-0"
                   />
-                  <span className="text-[11px] font-extrabold text-[#27364D] mt-1 line-clamp-1 w-full">
+                  <span className="text-[11px] font-extrabold text-[#27364D] leading-tight text-center break-words mt-1 w-full">
                     {sym.name}
                   </span>
                 </button>

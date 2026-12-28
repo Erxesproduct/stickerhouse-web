@@ -233,7 +233,7 @@ export function Navbar() {
                           Цэцэрлэгийн хүүхдийн таних тэмдэг
                         </p>
                         <p className="text-xs text-[#5A6B82] mt-1 leading-relaxed">
-                          60 өнгөлөг дүрс · Усны хамгаалалттай &amp; Хувцасны индүүддэг төрөл.
+                          75 монгол дүрс · Усны хамгаалалттай, Индүүддэг &amp; Оёдог төрөл.
                         </p>
                       </div>
                       <span className="mt-auto inline-flex items-center gap-1 text-xs font-extrabold text-[#B57B00]">

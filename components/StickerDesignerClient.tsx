@@ -71,7 +71,7 @@ export function StickerDesignerClient({
       {
         id: 'tanih-temdeg',
         productId: 'prod-tanih-temdeg',
-        fallbackLabel: 'Цэцэрлэгийн хүүхдийн таних тэмдэг (60 дүрс)',
+        fallbackLabel: 'Цэцэрлэгийн хүүхдийн таних тэмдэг (75 дүрс)',
         desc: 'Долгиолсон захтай дугуй · Усны хамгаалалттай & Индүүддэг',
         badge: 'ГОЛ БҮТЭЭГДЭХҮҮН',
       },
@@ -286,7 +286,7 @@ export function StickerDesignerClient({
           </span>
           <h1 className="font-display font-black text-3xl sm:text-4xl text-[#27364D]">Өөрийн загвараар стикер бүтээх</h1>
           <p className="text-sm sm:text-base text-[#5A6B82]">
-            60 төрлийн дүрс болон нэрээр стикер угсарч хараарай — эсвэл өөрийн зураг, байгууллагын логогоо байршуулан
+            75 төрлийн монгол таних тэмдэг болон нэрээр стикер угсарч хараарай — эсвэл өөрийн зураг, байгууллагын логогоо байршуулан
             хэлбэр, хэмжээгээ сонгоод захиалга, үнийн санал илгээгээрэй.
           </p>
         </div>
@@ -299,7 +299,7 @@ export function StickerDesignerClient({
               activeTab === 'designer' ? 'bg-[#5CA8D6] text-white shadow' : 'text-[#27364D]'
             }`}
           >
-            <Wand2 className="w-4 h-4" /> Нэр &amp; 60 дүрс
+            <Wand2 className="w-4 h-4" /> Нэр &amp; 75 дүрс
           </button>
           <button
             type="button"
@@ -521,7 +521,7 @@ export function StickerDesignerClient({
             {/* Step 3: Full 60-Symbol Picker */}
             <section className="bg-white rounded-[2rem] border-2 border-slate-200/80 p-6 space-y-3">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <h2 className="font-display font-black text-lg text-[#27364D]">3. Дүрс / Таних тэмдэг сонгох (60 дүрс)</h2>
+                <h2 className="font-display font-black text-lg text-[#27364D]">3. Дүрс / Таних тэмдэг сонгох (75 дүрс)</h2>
                 <span className="text-xs font-bold text-[#5CA8D6]">Нийт {designs.length} дүрс</span>
               </div>
               <div className="flex flex-wrap gap-1.5">

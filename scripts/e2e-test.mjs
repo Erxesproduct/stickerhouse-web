@@ -112,17 +112,22 @@ async function run() {
     'Verified in SSR HTML'
   );
 
-  // 4. Verify 60 kindergarten symbols & individual SVG images
+  // 4. Verify 75 authentic Mongolian kindergarten symbols & hero image
   const flagshipHtml = await (await fetch(`${BASE}/products/tsetserlegiin-tanih-temdeg`)).text();
   const sym1 = await fetch(`${BASE}/images/symbols/sym-01.svg`);
-  const sym60 = await fetch(`${BASE}/images/symbols/sym-60.svg`);
+  const sym75 = await fetch(`${BASE}/images/symbols/sym-75.svg`);
+  const heroImg = await fetch(`${BASE}/images/hero-kids-stickers.jpg`);
   check(
-    'All 60 kindergarten symbols & scalloped SVG assets load (sym-01 .. sym-60)',
+    'All 75 authentic Mongolian symbols (Хурга..Ном), SVG assets & hero image load',
     flagshipHtml.includes('/images/symbols/sym-01.svg') &&
-      flagshipHtml.includes('/images/symbols/sym-60.svg') &&
+      flagshipHtml.includes('/images/symbols/sym-75.svg') &&
+      homeHtml.includes('Монгол гэр') &&
+      homeHtml.includes('Морин хуур') &&
+      homeHtml.includes('Орчин үед нэмэгдэж буй хэлбэрүүд') &&
       sym1.status === 200 &&
-      sym60.status === 200,
-    `sym-01=${sym1.status}, sym-60=${sym60.status}`
+      sym75.status === 200 &&
+      heroImg.status === 200,
+    `sym-01=${sym1.status}, sym-75=${sym75.status}, hero=${heroImg.status}`
   );
 
   // 5. Upload custom artwork image
